@@ -1,0 +1,60 @@
+{
+  "id": "ftx_collapse_2022",
+  "name": "FTX collapse",
+  "event_date": "2022-11-11",
+  "event": "FTX bankruptcy filing",
+  "evidence": {
+    "financial": {
+      "liquidity_risk": "high",
+      "credit_exposure": "high",
+      "market_volatility": "medium"
+    },
+    "regulatory": {
+      "compliance_gaps": "high",
+      "enforcement_trends": "medium",
+      "jurisdictional_complexity": "high"
+    },
+    "operational": {
+      "process_reliability": "medium",
+      "supply_chain_fragility": "low",
+      "staffing_adequacy": "medium"
+    }
+  },
+  "outcome": {
+    "domains": {
+      "financial": 0.96,
+      "regulatory": 0.82
+    },
+    "cascades": [
+      {
+        "path": [
+          "financial",
+          "regulatory"
+        ],
+        "severity": 0.78
+      }
+    ],
+    "composite": 0.9
+  },
+  "sources": [
+    {
+      "title": "FTX Trading Ltd. Chapter 11 petitions",
+      "publisher": "FTX Trading Ltd. (court filing; claims agent site)",
+      "date": "2022-11",
+      "url": null,
+      "status": "UNVERIFIED \u2014 HUMAN-ACTION",
+      "checked_fact": "Not checked: the claims-agent site refused automated access (HTTP 403). The event date 2022-11-11 is unverified.",
+      "checked_on": "2026-11-26"
+    },
+    {
+      "title": "Divisions in Sam Bankman-Fried's Crypto Empire Blur on His Trading Titan Alameda's Balance Sheet",
+      "publisher": "CoinDesk",
+      "date": "2022-11-02",
+      "url": "https://www.coindesk.com/business/2022/11/02/divisions-in-sam-bankman-frieds-crypto-empire-blur-on-his-trading-titan-alamedas-balance-sheet/",
+      "status": "VERIFIED",
+      "checked_fact": "CoinDesk reported that much of Alameda Research's balance sheet consisted of FTT, the coin issued by FTX.",
+      "checked_on": "2026-11-26"
+    }
+  ],
+  "encoding_note": "Evidence states and outcome severities were assigned by hand by the author from public reporting, after the event, with knowledge of the outcome. Severities are on a 0-1 scale and are not measured quantities."
+}

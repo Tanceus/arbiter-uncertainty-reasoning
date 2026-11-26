@@ -1,0 +1,68 @@
+{
+  "id": "2008_financial_crisis",
+  "name": "2008 financial crisis",
+  "event_date": "2008-09-15",
+  "event": "Lehman Brothers bankruptcy filing",
+  "evidence": {
+    "financial": {
+      "liquidity_risk": "high",
+      "credit_exposure": "high",
+      "market_volatility": "high"
+    },
+    "operational": {
+      "supply_chain_fragility": "medium",
+      "process_reliability": "medium",
+      "staffing_adequacy": "medium"
+    },
+    "regulatory": {
+      "compliance_gaps": "medium",
+      "enforcement_trends": "medium",
+      "jurisdictional_complexity": "high"
+    }
+  },
+  "outcome": {
+    "domains": {
+      "financial": 0.95,
+      "operational": 0.72,
+      "regulatory": 0.68
+    },
+    "cascades": [
+      {
+        "path": [
+          "financial",
+          "operational"
+        ],
+        "severity": 0.75
+      },
+      {
+        "path": [
+          "financial",
+          "regulatory"
+        ],
+        "severity": 0.7
+      }
+    ],
+    "composite": 0.88
+  },
+  "sources": [
+    {
+      "title": "The Financial Crisis Inquiry Report: Final Report of the National Commission on the Causes of the Financial and Economic Crisis in the United States",
+      "publisher": "Financial Crisis Inquiry Commission (U.S. Government Publishing Office)",
+      "date": "2011-01",
+      "url": "https://www.govinfo.gov/content/pkg/GPO-FCIC/pdf/GPO-FCIC.pdf",
+      "status": "VERIFIED",
+      "checked_fact": "Lehman Brothers filed for Chapter 11 bankruptcy protection on Monday, September 15, 2008 (PDF page 464).",
+      "checked_on": "2026-11-26"
+    },
+    {
+      "title": "The Great Recession and Its Aftermath",
+      "publisher": "Federal Reserve History",
+      "date": "written as of 2013-11-22",
+      "url": "https://www.federalreservehistory.org/essays/great-recession-and-its-aftermath",
+      "status": "VERIFIED",
+      "checked_fact": "Lehman Brothers filed for bankruptcy in September 2008 (month only; the day is not stated).",
+      "checked_on": "2026-11-26"
+    }
+  ],
+  "encoding_note": "Evidence states and outcome severities were assigned by hand by the author from public reporting, after the event, with knowledge of the outcome. Severities are on a 0-1 scale and are not measured quantities."
+}

@@ -1,0 +1,60 @@
+{
+  "id": "solarwinds_breach_2020",
+  "name": "SolarWinds supply-chain compromise",
+  "event_date": "2020-12-13",
+  "event": "Public disclosure of the SolarWinds Orion compromise",
+  "evidence": {
+    "cyber": {
+      "vulnerability_exposure": "high",
+      "incident_frequency": "medium",
+      "control_maturity": "medium"
+    },
+    "operational": {
+      "process_reliability": "medium",
+      "supply_chain_fragility": "medium",
+      "staffing_adequacy": "medium"
+    },
+    "ai_specific": {
+      "vendor_concentration": "high",
+      "model_drift": "low",
+      "agent_decision_risk": "low"
+    }
+  },
+  "outcome": {
+    "domains": {
+      "cyber": 0.93,
+      "operational": 0.8
+    },
+    "cascades": [
+      {
+        "path": [
+          "cyber",
+          "operational"
+        ],
+        "severity": 0.85
+      }
+    ],
+    "composite": 0.87
+  },
+  "sources": [
+    {
+      "title": "Highly Evasive Attacker Leverages SolarWinds Supply Chain to Compromise Multiple Global Victims With SUNBURST Backdoor",
+      "publisher": "FireEye (Google Cloud Threat Intelligence blog)",
+      "date": "2020-12-13",
+      "url": "https://cloud.google.com/blog/topics/threat-intelligence/evasive-attacker-leverages-solarwinds-supply-chain-compromises-with-sunburst-backdoor",
+      "status": "VERIFIED",
+      "checked_fact": "FireEye reported a supply-chain attack trojanizing SolarWinds Orion updates, dated 13 December 2020.",
+      "checked_on": "2026-11-26"
+    },
+    {
+      "title": "Advanced Persistent Threat Compromise of Government Agencies, Critical Infrastructure, and Private Sector Organizations (AA20-352A)",
+      "publisher": "Cybersecurity and Infrastructure Security Agency",
+      "date": "last revised 2021-04-15 (original release date not confirmed on the page)",
+      "url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa20-352a",
+      "status": "VERIFIED",
+      "checked_fact": "The alert concerns an APT compromise whose initial access was a supply-chain compromise of SolarWinds Orion products.",
+      "checked_on": "2026-11-26"
+    }
+  ],
+  "encoding_note": "Evidence states and outcome severities were assigned by hand by the author from public reporting, after the event, with knowledge of the outcome. Severities are on a 0-1 scale and are not measured quantities."
+}

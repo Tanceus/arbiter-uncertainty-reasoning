@@ -1,0 +1,61 @@
+{
+  "id": "covid_supply_chain_2020",
+  "name": "COVID-19 supply-chain disruption",
+  "event_date": "2020-03-11",
+  "event": "WHO characterizes COVID-19 as a pandemic",
+  "evidence": {
+    "operational": {
+      "supply_chain_fragility": "high",
+      "process_reliability": "medium",
+      "staffing_adequacy": "medium"
+    },
+    "financial": {
+      "liquidity_risk": "medium",
+      "credit_exposure": "medium",
+      "market_volatility": "high"
+    },
+    "strategic": {
+      "market_position": "medium",
+      "competitive_pressure": "medium",
+      "innovation_pipeline": "low"
+    }
+  },
+  "outcome": {
+    "domains": {
+      "operational": 0.92,
+      "financial": 0.78,
+      "strategic": 0.65
+    },
+    "cascades": [
+      {
+        "path": [
+          "operational",
+          "financial"
+        ],
+        "severity": 0.8
+      }
+    ],
+    "composite": 0.85
+  },
+  "sources": [
+    {
+      "title": "Listings of WHO's response to COVID-19",
+      "publisher": "World Health Organization",
+      "date": "2020-06-29 (last updated 2021-01-29)",
+      "url": "https://www.who.int/news/item/29-06-2020-covidtimeline",
+      "status": "VERIFIED",
+      "checked_fact": "On 11 March 2020 WHO assessed that COVID-19 could be characterized as a pandemic.",
+      "checked_on": "2026-11-26"
+    },
+    {
+      "title": "IHS Markit PMI releases, February-March 2020 (supply-chain disruption signals)",
+      "publisher": "IHS Markit",
+      "date": "2020-02/2020-03",
+      "url": null,
+      "status": "UNVERIFIED \u2014 HUMAN-ACTION",
+      "checked_fact": "Not checked: the publisher's release archive refused automated access (HTTP 403).",
+      "checked_on": "2026-11-26"
+    }
+  ],
+  "encoding_note": "Evidence states and outcome severities were assigned by hand by the author from public reporting, after the event, with knowledge of the outcome. Severities are on a 0-1 scale and are not measured quantities."
+}

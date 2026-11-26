@@ -1,0 +1,55 @@
+{
+  "id": "svb_liquidity_2023",
+  "name": "Silicon Valley Bank failure",
+  "event_date": "2023-03-10",
+  "event": "Silicon Valley Bank placed into FDIC receivership",
+  "evidence": {
+    "financial": {
+      "liquidity_risk": "high",
+      "credit_exposure": "medium",
+      "market_volatility": "high"
+    },
+    "regulatory": {
+      "compliance_gaps": "medium",
+      "enforcement_trends": "medium",
+      "jurisdictional_complexity": "medium"
+    }
+  },
+  "outcome": {
+    "domains": {
+      "financial": 0.94,
+      "regulatory": 0.7
+    },
+    "cascades": [
+      {
+        "path": [
+          "financial",
+          "regulatory"
+        ],
+        "severity": 0.72
+      }
+    ],
+    "composite": 0.86
+  },
+  "sources": [
+    {
+      "title": "FDIC Creates a Deposit Insurance National Bank of Santa Clara to Protect Insured Depositors of Silicon Valley Bank, Santa Clara, California",
+      "publisher": "Federal Deposit Insurance Corporation",
+      "date": "2023-03-10",
+      "url": "https://www.fdic.gov/news/press-releases/2023/pr23016.html",
+      "status": "VERIFIED",
+      "checked_fact": "Silicon Valley Bank was closed on 10 March 2023 by the California DFPI, which appointed the FDIC as receiver.",
+      "checked_on": "2026-11-26"
+    },
+    {
+      "title": "SVB Financial Group, Form 10-K for the period ended 2022-12-31 (accession 0000719739-23-000021)",
+      "publisher": "SVB Financial Group (SEC EDGAR filing)",
+      "date": "2023-02-24",
+      "url": "https://www.sec.gov/Archives/edgar/data/719739/000071973923000021/0000719739-23-000021-index.htm",
+      "status": "UNVERIFIED \u2014 HUMAN-ACTION",
+      "checked_fact": "Filing and filing date confirmed on the EDGAR index; the interest-rate-risk disclosures themselves were not checked.",
+      "checked_on": "2026-11-26"
+    }
+  ],
+  "encoding_note": "Evidence states and outcome severities were assigned by hand by the author from public reporting, after the event, with knowledge of the outcome. Severities are on a 0-1 scale and are not measured quantities."
+}
