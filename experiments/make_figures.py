@@ -74,7 +74,9 @@ def load(name: str) -> dict[str, Any]:
 
 
 def save(fig: Figure, out: Path, name: str) -> None:
-    fig.savefig(out / f"{name}.svg", metadata={"Date": None, "Creator": None})
+    # Text mode with an explicit LF newline, so the SVG is identical on every OS.
+    with (out / f"{name}.svg").open("w", encoding="utf-8", newline="\n") as fh:
+        fig.savefig(fh, format="svg", metadata={"Date": None, "Creator": None})
     fig.savefig(out / f"{name}.png", dpi=200, metadata={"Software": None})
     plt.close(fig)
     print(f"wrote figures/{name}.svg, figures/{name}.png")
