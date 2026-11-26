@@ -1,0 +1,3500 @@
+{
+ "description": "Seeded cascade simulation from every origin",
+ "source_commit": "4af97ada89cdbd4d503b774e05ff8e4dfcc4daaa",
+ "generated_on": "2026-11-26",
+ "origin": "Outputs of the original database-backed implementation at source_commit, run unchanged with the inputs below. The generating script depends on that implementation and is kept outside this repository.",
+ "environment": {
+  "python": "3.13.0",
+  "numpy": "2.3.5",
+  "pgmpy": "1.1.2"
+ },
+ "input": {
+  "graphs": {
+   "graph_7_edges": [
+    {
+     "from": "cyber",
+     "to": "operational",
+     "p_low": 0.35,
+     "p_high": 0.65
+    },
+    {
+     "from": "operational",
+     "to": "financial",
+     "p_low": 0.25,
+     "p_high": 0.55
+    },
+    {
+     "from": "financial",
+     "to": "regulatory",
+     "p_low": 0.2,
+     "p_high": 0.45
+    },
+    {
+     "from": "ai_specific",
+     "to": "cyber",
+     "p_low": 0.3,
+     "p_high": 0.6
+    },
+    {
+     "from": "ai_specific",
+     "to": "operational",
+     "p_low": 0.25,
+     "p_high": 0.5
+    },
+    {
+     "from": "cyber",
+     "to": "financial",
+     "p_low": 0.15,
+     "p_high": 0.4
+    },
+    {
+     "from": "strategic",
+     "to": "financial",
+     "p_low": 0.2,
+     "p_high": 0.45
+    }
+   ],
+   "graph_8_edges": [
+    {
+     "from": "cyber",
+     "to": "operational",
+     "p_low": 0.35,
+     "p_high": 0.65
+    },
+    {
+     "from": "operational",
+     "to": "financial",
+     "p_low": 0.25,
+     "p_high": 0.55
+    },
+    {
+     "from": "financial",
+     "to": "regulatory",
+     "p_low": 0.2,
+     "p_high": 0.45
+    },
+    {
+     "from": "ai_specific",
+     "to": "cyber",
+     "p_low": 0.3,
+     "p_high": 0.6
+    },
+    {
+     "from": "ai_specific",
+     "to": "operational",
+     "p_low": 0.25,
+     "p_high": 0.5
+    },
+    {
+     "from": "cyber",
+     "to": "financial",
+     "p_low": 0.15,
+     "p_high": 0.4
+    },
+    {
+     "from": "financial",
+     "to": "operational",
+     "p_low": 0.3,
+     "p_high": 0.6
+    },
+    {
+     "from": "strategic",
+     "to": "financial",
+     "p_low": 0.2,
+     "p_high": 0.45
+    }
+   ]
+  },
+  "edge_order_as_loaded": {
+   "graph_7_edges": [
+    [
+     "cyber",
+     "operational"
+    ],
+    [
+     "operational",
+     "financial"
+    ],
+    [
+     "financial",
+     "regulatory"
+    ],
+    [
+     "ai_specific",
+     "cyber"
+    ],
+    [
+     "ai_specific",
+     "operational"
+    ],
+    [
+     "cyber",
+     "financial"
+    ],
+    [
+     "strategic",
+     "financial"
+    ]
+   ],
+   "graph_8_edges": [
+    [
+     "cyber",
+     "operational"
+    ],
+    [
+     "operational",
+     "financial"
+    ],
+    [
+     "financial",
+     "regulatory"
+    ],
+    [
+     "ai_specific",
+     "cyber"
+    ],
+    [
+     "ai_specific",
+     "operational"
+    ],
+    [
+     "cyber",
+     "financial"
+    ],
+    [
+     "financial",
+     "operational"
+    ],
+    [
+     "strategic",
+     "financial"
+    ]
+   ]
+  },
+  "domain_evidence": {
+   "financial": {
+    "liquidity_risk": "high",
+    "credit_exposure": "high",
+    "market_volatility": "medium"
+   },
+   "cyber": {
+    "vulnerability_exposure": "high",
+    "incident_frequency": "high",
+    "control_maturity": "high"
+   },
+   "operational": {
+    "process_reliability": "medium",
+    "supply_chain_fragility": "medium",
+    "staffing_adequacy": "medium"
+   },
+   "strategic": {
+    "market_position": "low",
+    "competitive_pressure": "low",
+    "innovation_pipeline": "low"
+   },
+   "ai_specific": {
+    "vendor_concentration": "high"
+   }
+  },
+  "domains_without_evidence": "regulatory (prior)",
+  "rng": "numpy default_rng(seed), one generator per simulate_cascade call; one generator shared across origins inside the cross-domain state",
+  "seeds": [
+   42,
+   7
+  ]
+ },
+ "simulations": [
+  {
+   "graph": "graph_7_edges",
+   "seed": 42,
+   "origin": "financial",
+   "max_depth": 3,
+   "n_trials": 500,
+   "chains": [
+    {
+     "domains": [
+      "financial",
+      "regulatory"
+     ],
+     "hop_count": 1,
+     "fire_count": 166,
+     "fire_rate": 0.332,
+     "combined_probability_low": 0.02179806327498858,
+     "combined_probability_high": 0.2003449445353681,
+     "blast_radius": [
+      1.0,
+      1.0
+     ],
+     "onset_window_days": [
+      7.0,
+      30.0
+     ],
+     "trail": [
+      {
+       "from": "financial",
+       "to": "regulatory",
+       "sampled_probability": 0.4056904033177075,
+       "propagation_strength": {
+        "low": 0.2,
+        "high": 0.45
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "graph": "graph_7_edges",
+   "seed": 42,
+   "origin": "cyber",
+   "max_depth": 3,
+   "n_trials": 500,
+   "chains": [
+    {
+     "domains": [
+      "cyber",
+      "operational"
+     ],
+     "hop_count": 1,
+     "fire_count": 240,
+     "fire_rate": 0.48,
+     "combined_probability_low": 0.03581457186769095,
+     "combined_probability_high": 0.27529583308251754,
+     "blast_radius": [
+      1.0,
+      1.0
+     ],
+     "onset_window_days": [
+      7.0,
+      30.0
+     ],
+     "trail": [
+      {
+       "from": "cyber",
+       "to": "operational",
+       "sampled_probability": 0.5996779404185604,
+       "propagation_strength": {
+        "low": 0.35,
+        "high": 0.65
+       }
+      }
+     ]
+    },
+    {
+     "domains": [
+      "cyber",
+      "financial"
+     ],
+     "hop_count": 1,
+     "fire_count": 127,
+     "fire_rate": 0.254,
+     "combined_probability_low": 0.01833404478596226,
+     "combined_probability_high": 0.17833404478596226,
+     "blast_radius": [
+      1.0,
+      1.0
+     ],
+     "onset_window_days": [
+      7.0,
+      30.0
+     ],
+     "trail": [
+      {
+       "from": "cyber",
+       "to": "financial",
+       "sampled_probability": 0.3556904033177075,
+       "propagation_strength": {
+        "low": 0.15,
+        "high": 0.4
+       }
+      }
+     ]
+    },
+    {
+     "domains": [
+      "cyber",
+      "operational",
+      "financial"
+     ],
+     "hop_count": 2,
+     "fire_count": 124,
+     "fire_rate": 0.248,
+     "combined_probability_low": 0.003965067728378069,
+     "combined_probability_high": 0.2937047387277851,
+     "blast_radius": [
+      2.0,
+      2.5
+     ],
+     "onset_window_days": [
+      14.0,
+      75.0
+     ],
+     "trail": [
+      {
+       "from": "cyber",
+       "to": "operational",
+       "sampled_probability": 0.5716952011746625,
+       "propagation_strength": {
+        "low": 0.35,
+        "high": 0.65
+       }
+      },
+      {
+       "from": "operational",
+       "to": "financial",
+       "sampled_probability": 0.5282687653019523,
+       "propagation_strength": {
+        "low": 0.25,
+        "high": 0.55
+       }
+      }
+     ]
+    },
+    {
+     "domains": [
+      "cyber",
+      "financial",
+      "regulatory"
+     ],
+     "hop_count": 2,
+     "fire_count": 42,
+     "fire_rate": 0.084,
+     "combined_probability_low": 0.0025287660812707835,
+     "combined_probability_high": 0.2922684370806778,
+     "blast_radius": [
+      2.0,
+      2.5
+     ],
+     "onset_window_days": [
+      14.0,
+      75.0
+     ],
+     "trail": [
+      {
+       "from": "cyber",
+       "to": "financial",
+       "sampled_probability": 0.3633423648355917,
+       "propagation_strength": {
+        "low": 0.15,
+        "high": 0.4
+       }
+      },
+      {
+       "from": "financial",
+       "to": "regulatory",
+       "sampled_probability": 0.393234347033821,
+       "propagation_strength": {
+        "low": 0.2,
+        "high": 0.45
+       }
+      }
+     ]
+    },
+    {
+     "domains": [
+      "cyber",
+      "operational",
+      "financial",
+      "regulatory"
+     ],
+     "hop_count": 3,
+     "fire_count": 28,
+     "fire_rate": 0.056,
+     "combined_probability_low": 0.00040682360670407647,
+     "combined_probability_high": 0.43412610549135927,
+     "blast_radius": [
+      3.0,
+      4.0
+     ],
+     "onset_window_days": [
+      21.0,
+      135.0
+     ],
+     "trail": [
+      {
+       "from": "cyber",
+       "to": "operational",
+       "sampled_probability": 0.582296424842553,
+       "propagation_strength": {
+        "low": 0.35,
+        "high": 0.65
+       }
+      },
+      {
+       "from": "operational",
+       "to": "financial",
+       "sampled_probability": 0.5195099642084609,
+       "propagation_strength": {
+        "low": 0.25,
+        "high": 0.55
+       }
+      },
+      {
+       "from": "financial",
+       "to": "regulatory",
+       "sampled_probability": 0.2910480044430135,
+       "propagation_strength": {
+        "low": 0.2,
+        "high": 0.45
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "graph": "graph_7_edges",
+   "seed": 42,
+   "origin": "operational",
+   "max_depth": 3,
+   "n_trials": 500,
+   "chains": [
+    {
+     "domains": [
+      "operational",
+      "financial"
+     ],
+     "hop_count": 1,
+     "fire_count": 189,
+     "fire_rate": 0.378,
+     "combined_probability_low": 0.028056703657928707,
+     "combined_probability_high": 0.23265763520737046,
+     "blast_radius": [
+      1.0,
+      1.0
+     ],
+     "onset_window_days": [
+      7.0,
+      30.0
+     ],
+     "trail": [
+      {
+       "from": "operational",
+       "to": "financial",
+       "sampled_probability": 0.540252919730263,
+       "propagation_strength": {
+        "low": 0.25,
+        "high": 0.55
+       }
+      }
+     ]
+    },
+    {
+     "domains": [
+      "operational",
+      "financial",
+      "regulatory"
+     ],
+     "hop_count": 2,
+     "fire_count": 62,
+     "fire_rate": 0.124,
+     "combined_probability_low": 0.0031183156234625975,
+     "combined_probability_high": 0.2928579866228696,
+     "blast_radius": [
+      2.0,
+      2.5
+     ],
+     "onset_window_days": [
+      14.0,
+      75.0
+     ],
+     "trail": [
+      {
+       "from": "operational",
+       "to": "financial",
+       "sampled_probability": 0.3000918759723112,
+       "propagation_strength": {
+        "low": 0.25,
+        "high": 0.55
+       }
+      },
+      {
+       "from": "financial",
+       "to": "regulatory",
+       "sampled_probability": 0.3805898376491126,
+       "propagation_strength": {
+        "low": 0.2,
+        "high": 0.45
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "graph": "graph_7_edges",
+   "seed": 42,
+   "origin": "regulatory",
+   "max_depth": 3,
+   "n_trials": 500,
+   "chains": []
+  },
+  {
+   "graph": "graph_7_edges",
+   "seed": 42,
+   "origin": "strategic",
+   "max_depth": 3,
+   "n_trials": 500,
+   "chains": [
+    {
+     "domains": [
+      "strategic",
+      "financial"
+     ],
+     "hop_count": 1,
+     "fire_count": 163,
+     "fire_rate": 0.326,
+     "combined_probability_low": 0.02115596633905606,
+     "combined_probability_high": 0.18115596633905606,
+     "blast_radius": [
+      1.0,
+      1.0
+     ],
+     "onset_window_days": [
+      7.0,
+      30.0
+     ],
+     "trail": [
+      {
+       "from": "strategic",
+       "to": "financial",
+       "sampled_probability": 0.23248037633386792,
+       "propagation_strength": {
+        "low": 0.2,
+        "high": 0.45
+       }
+      }
+     ]
+    },
+    {
+     "domains": [
+      "strategic",
+      "financial",
+      "regulatory"
+     ],
+     "hop_count": 2,
+     "fire_count": 57,
+     "fire_rate": 0.114,
+     "combined_probability_low": 0.0021538463400225805,
+     "combined_probability_high": 0.2918935173394296,
+     "blast_radius": [
+      2.0,
+      2.5
+     ],
+     "onset_window_days": [
+      14.0,
+      75.0
+     ],
+     "trail": [
+      {
+       "from": "strategic",
+       "to": "financial",
+       "sampled_probability": 0.241743229976926,
+       "propagation_strength": {
+        "low": 0.2,
+        "high": 0.45
+       }
+      },
+      {
+       "from": "financial",
+       "to": "regulatory",
+       "sampled_probability": 0.3805898376491126,
+       "propagation_strength": {
+        "low": 0.2,
+        "high": 0.45
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "graph": "graph_7_edges",
+   "seed": 42,
+   "origin": "ai_specific",
+   "max_depth": 3,
+   "n_trials": 500,
+   "chains": [
+    {
+     "domains": [
+      "ai_specific",
+      "cyber"
+     ],
+     "hop_count": 1,
+     "fire_count": 236,
+     "fire_rate": 0.472,
+     "combined_probability_low": 0.033093096134430254,
+     "combined_probability_high": 0.2645362877575231,
+     "blast_radius": [
+      1.0,
+      1.0
+     ],
+     "onset_window_days": [
+      7.0,
+      30.0
+     ],
+     "trail": [
+      {
+       "from": "ai_specific",
+       "to": "cyber",
+       "sampled_probability": 0.3389764516006415,
+       "propagation_strength": {
+        "low": 0.3,
+        "high": 0.6
+       }
+      }
+     ]
+    },
+    {
+     "domains": [
+      "ai_specific",
+      "operational"
+     ],
+     "hop_count": 1,
+     "fire_count": 182,
+     "fire_rate": 0.364,
+     "combined_probability_low": 0.026417281485786825,
+     "combined_probability_high": 0.21386001081785017,
+     "blast_radius": [
+      1.0,
+      1.0
+     ],
+     "onset_window_days": [
+      7.0,
+      30.0
+     ],
+     "trail": [
+      {
+       "from": "ai_specific",
+       "to": "operational",
+       "sampled_probability": 0.38839485016449893,
+       "propagation_strength": {
+        "low": 0.25,
+        "high": 0.5
+       }
+      }
+     ]
+    },
+    {
+     "domains": [
+      "ai_specific",
+      "cyber",
+      "operational"
+     ],
+     "hop_count": 2,
+     "fire_count": 109,
+     "fire_rate": 0.218,
+     "combined_probability_low": 0.004725172732678251,
+     "combined_probability_high": 0.29446484373208526,
+     "blast_radius": [
+      2.0,
+      2.5
+     ],
+     "onset_window_days": [
+      14.0,
+      75.0
+     ],
+     "trail": [
+      {
+       "from": "ai_specific",
+       "to": "cyber",
+       "sampled_probability": 0.4481972457733556,
+       "propagation_strength": {
+        "low": 0.3,
+        "high": 0.6
+       }
+      },
+      {
+       "from": "cyber",
+       "to": "operational",
+       "sampled_probability": 0.38102089031676545,
+       "propagation_strength": {
+        "low": 0.35,
+        "high": 0.65
+       }
+      }
+     ]
+    },
+    {
+     "domains": [
+      "ai_specific",
+      "operational",
+      "financial"
+     ],
+     "hop_count": 2,
+     "fire_count": 87,
+     "fire_rate": 0.174,
+     "combined_probability_low": 0.0036234172999891623,
+     "combined_probability_high": 0.29336308829939617,
+     "blast_radius": [
+      2.0,
+      2.5
+     ],
+     "onset_window_days": [
+      14.0,
+      75.0
+     ],
+     "trail": [
+      {
+       "from": "ai_specific",
+       "to": "operational",
+       "sampled_probability": 0.3216115567205138,
+       "propagation_strength": {
+        "low": 0.25,
+        "high": 0.5
+       }
+      },
+      {
+       "from": "operational",
+       "to": "financial",
+       "sampled_probability": 0.4165594126980474,
+       "propagation_strength": {
+        "low": 0.25,
+        "high": 0.55
+       }
+      }
+     ]
+    },
+    {
+     "domains": [
+      "ai_specific",
+      "cyber",
+      "financial"
+     ],
+     "hop_count": 2,
+     "fire_count": 71,
+     "fire_rate": 0.142,
+     "combined_probability_low": 0.0025371296525776854,
+     "combined_probability_high": 0.2922768006519847,
+     "blast_radius": [
+      2.0,
+      2.5
+     ],
+     "onset_window_days": [
+      14.0,
+      75.0
+     ],
+     "trail": [
+      {
+       "from": "ai_specific",
+       "to": "cyber",
+       "sampled_probability": 0.5115496135879005,
+       "propagation_strength": {
+        "low": 0.3,
+        "high": 0.6
+       }
+      },
+      {
+       "from": "cyber",
+       "to": "financial",
+       "sampled_probability": 0.29218529898822343,
+       "propagation_strength": {
+        "low": 0.15,
+        "high": 0.4
+       }
+      }
+     ]
+    },
+    {
+     "domains": [
+      "ai_specific",
+      "cyber",
+      "operational",
+      "financial"
+     ],
+     "hop_count": 3,
+     "fire_count": 39,
+     "fire_rate": 0.078,
+     "combined_probability_low": 0.0008532599864282675,
+     "combined_probability_high": 0.43457254187108346,
+     "blast_radius": [
+      3.0,
+      4.0
+     ],
+     "onset_window_days": [
+      21.0,
+      135.0
+     ],
+     "trail": [
+      {
+       "from": "ai_specific",
+       "to": "cyber",
+       "sampled_probability": 0.4560825344221707,
+       "propagation_strength": {
+        "low": 0.3,
+        "high": 0.6
+       }
+      },
+      {
+       "from": "cyber",
+       "to": "operational",
+       "sampled_probability": 0.6012147087035206,
+       "propagation_strength": {
+        "low": 0.35,
+        "high": 0.65
+       }
+      },
+      {
+       "from": "operational",
+       "to": "financial",
+       "sampled_probability": 0.2716177441218831,
+       "propagation_strength": {
+        "low": 0.25,
+        "high": 0.55
+       }
+      }
+     ]
+    },
+    {
+     "domains": [
+      "ai_specific",
+      "operational",
+      "financial",
+      "regulatory"
+     ],
+     "hop_count": 3,
+     "fire_count": 23,
+     "fire_rate": 0.046,
+     "combined_probability_low": 0.00041598159674094415,
+     "combined_probability_high": 0.43413526348139614,
+     "blast_radius": [
+      3.0,
+      4.0
+     ],
+     "onset_window_days": [
+      21.0,
+      135.0
+     ],
+     "trail": [
+      {
+       "from": "ai_specific",
+       "to": "operational",
+       "sampled_probability": 0.2736166670153788,
+       "propagation_strength": {
+        "low": 0.25,
+        "high": 0.5
+       }
+      },
+      {
+       "from": "operational",
+       "to": "financial",
+       "sampled_probability": 0.5310439451601339,
+       "propagation_strength": {
+        "low": 0.25,
+        "high": 0.55
+       }
+      },
+      {
+       "from": "financial",
+       "to": "regulatory",
+       "sampled_probability": 0.4077781680312266,
+       "propagation_strength": {
+        "low": 0.2,
+        "high": 0.45
+       }
+      }
+     ]
+    },
+    {
+     "domains": [
+      "ai_specific",
+      "cyber",
+      "financial",
+      "regulatory"
+     ],
+     "hop_count": 3,
+     "fire_count": 20,
+     "fire_rate": 0.04,
+     "combined_probability_low": 0.0005914695514736001,
+     "combined_probability_high": 0.4343107514361288,
+     "blast_radius": [
+      3.0,
+      4.0
+     ],
+     "onset_window_days": [
+      21.0,
+      135.0
+     ],
+     "trail": [
+      {
+       "from": "ai_specific",
+       "to": "cyber",
+       "sampled_probability": 0.5551601037572347,
+       "propagation_strength": {
+        "low": 0.3,
+        "high": 0.6
+       }
+      },
+      {
+       "from": "cyber",
+       "to": "financial",
+       "sampled_probability": 0.29706449999230516,
+       "propagation_strength": {
+        "low": 0.15,
+        "high": 0.4
+       }
+      },
+      {
+       "from": "financial",
+       "to": "regulatory",
+       "sampled_probability": 0.31357949046043665,
+       "propagation_strength": {
+        "low": 0.2,
+        "high": 0.45
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "graph": "graph_7_edges",
+   "seed": 7,
+   "origin": "financial",
+   "max_depth": 3,
+   "n_trials": 500,
+   "chains": [
+    {
+     "domains": [
+      "financial",
+      "regulatory"
+     ],
+     "hop_count": 1,
+     "fire_count": 181,
+     "fire_rate": 0.362,
+     "combined_probability_low": 0.02326274096615827,
+     "combined_probability_high": 0.18326274096615827,
+     "blast_radius": [
+      1.0,
+      1.0
+     ],
+     "onset_window_days": [
+      7.0,
+      30.0
+     ],
+     "trail": [
+      {
+       "from": "financial",
+       "to": "regulatory",
+       "sampled_probability": 0.4243034502423939,
+       "propagation_strength": {
+        "low": 0.2,
+        "high": 0.45
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "graph": "graph_7_edges",
+   "seed": 7,
+   "origin": "cyber",
+   "max_depth": 3,
+   "n_trials": 500,
+   "chains": [
+    {
+     "domains": [
+      "cyber",
+      "operational"
+     ],
+     "hop_count": 1,
+     "fire_count": 244,
+     "fire_rate": 0.488,
+     "combined_probability_low": 0.03378890118946756,
+     "combined_probability_high": 0.278352088185894,
+     "blast_radius": [
+      1.0,
+      1.0
+     ],
+     "onset_window_days": [
+      7.0,
+      30.0
+     ],
+     "trail": [
+      {
+       "from": "cyber",
+       "to": "operational",
+       "sampled_probability": 0.6191641402908727,
+       "propagation_strength": {
+        "low": 0.35,
+        "high": 0.65
+       }
+      }
+     ]
+    },
+    {
+     "domains": [
+      "cyber",
+      "financial"
+     ],
+     "hop_count": 1,
+     "fire_count": 128,
+     "fire_rate": 0.256,
+     "combined_probability_low": 0.018892502497998093,
+     "combined_probability_high": 0.1788925024979981,
+     "blast_radius": [
+      1.0,
+      1.0
+     ],
+     "onset_window_days": [
+      7.0,
+      30.0
+     ],
+     "trail": [
+      {
+       "from": "cyber",
+       "to": "financial",
+       "sampled_probability": 0.23054082744505627,
+       "propagation_strength": {
+        "low": 0.15,
+        "high": 0.4
+       }
+      }
+     ]
+    },
+    {
+     "domains": [
+      "cyber",
+      "operational",
+      "financial"
+     ],
+     "hop_count": 2,
+     "fire_count": 105,
+     "fire_rate": 0.21,
+     "combined_probability_low": 0.00453556413689038,
+     "combined_probability_high": 0.2942752351362974,
+     "blast_radius": [
+      2.0,
+      2.5
+     ],
+     "onset_window_days": [
+      14.0,
+      75.0
+     ],
+     "trail": [
+      {
+       "from": "cyber",
+       "to": "operational",
+       "sampled_probability": 0.5387678763473032,
+       "propagation_strength": {
+        "low": 0.35,
+        "high": 0.65
+       }
+      },
+      {
+       "from": "operational",
+       "to": "financial",
+       "sampled_probability": 0.3242544766081993,
+       "propagation_strength": {
+        "low": 0.25,
+        "high": 0.55
+       }
+      }
+     ]
+    },
+    {
+     "domains": [
+      "cyber",
+      "financial",
+      "regulatory"
+     ],
+     "hop_count": 2,
+     "fire_count": 41,
+     "fire_rate": 0.082,
+     "combined_probability_low": 0.0026577977506909156,
+     "combined_probability_high": 0.2923974687500979,
+     "blast_radius": [
+      2.0,
+      2.5
+     ],
+     "onset_window_days": [
+      14.0,
+      75.0
+     ],
+     "trail": [
+      {
+       "from": "cyber",
+       "to": "financial",
+       "sampled_probability": 0.2346650208450546,
+       "propagation_strength": {
+        "low": 0.15,
+        "high": 0.4
+       }
+      },
+      {
+       "from": "financial",
+       "to": "regulatory",
+       "sampled_probability": 0.3566529548320303,
+       "propagation_strength": {
+        "low": 0.2,
+        "high": 0.45
+       }
+      }
+     ]
+    },
+    {
+     "domains": [
+      "cyber",
+      "operational",
+      "financial",
+      "regulatory"
+     ],
+     "hop_count": 3,
+     "fire_count": 36,
+     "fire_rate": 0.072,
+     "combined_probability_low": 0.0005914877478031544,
+     "combined_probability_high": 0.43431076963245835,
+     "blast_radius": [
+      3.0,
+      4.0
+     ],
+     "onset_window_days": [
+      21.0,
+      135.0
+     ],
+     "trail": [
+      {
+       "from": "cyber",
+       "to": "operational",
+       "sampled_probability": 0.5118564976842304,
+       "propagation_strength": {
+        "low": 0.35,
+        "high": 0.65
+       }
+      },
+      {
+       "from": "operational",
+       "to": "financial",
+       "sampled_probability": 0.34895568498472423,
+       "propagation_strength": {
+        "low": 0.25,
+        "high": 0.55
+       }
+      },
+      {
+       "from": "financial",
+       "to": "regulatory",
+       "sampled_probability": 0.3881830340917514,
+       "propagation_strength": {
+        "low": 0.2,
+        "high": 0.45
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "graph": "graph_7_edges",
+   "seed": 7,
+   "origin": "operational",
+   "max_depth": 3,
+   "n_trials": 500,
+   "chains": [
+    {
+     "domains": [
+      "operational",
+      "financial"
+     ],
+     "hop_count": 1,
+     "fire_count": 188,
+     "fire_rate": 0.376,
+     "combined_probability_low": 0.027463566475932885,
+     "combined_probability_high": 0.2180715791028229,
+     "blast_radius": [
+      1.0,
+      1.0
+     ],
+     "onset_window_days": [
+      7.0,
+      30.0
+     ],
+     "trail": [
+      {
+       "from": "operational",
+       "to": "financial",
+       "sampled_probability": 0.5191641402908727,
+       "propagation_strength": {
+        "low": 0.25,
+        "high": 0.55
+       }
+      }
+     ]
+    },
+    {
+     "domains": [
+      "operational",
+      "financial",
+      "regulatory"
+     ],
+     "hop_count": 2,
+     "fire_count": 67,
+     "fire_rate": 0.134,
+     "combined_probability_low": 0.003049056031270425,
+     "combined_probability_high": 0.29278872703067743,
+     "blast_radius": [
+      2.0,
+      2.5
+     ],
+     "onset_window_days": [
+      14.0,
+      75.0
+     ],
+     "trail": [
+      {
+       "from": "operational",
+       "to": "financial",
+       "sampled_probability": 0.42091574435778323,
+       "propagation_strength": {
+        "low": 0.25,
+        "high": 0.55
+       }
+      },
+      {
+       "from": "financial",
+       "to": "regulatory",
+       "sampled_probability": 0.4319764211861311,
+       "propagation_strength": {
+        "low": 0.2,
+        "high": 0.45
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "graph": "graph_7_edges",
+   "seed": 7,
+   "origin": "regulatory",
+   "max_depth": 3,
+   "n_trials": 500,
+   "chains": []
+  },
+  {
+   "graph": "graph_7_edges",
+   "seed": 7,
+   "origin": "strategic",
+   "max_depth": 3,
+   "n_trials": 500,
+   "chains": [
+    {
+     "domains": [
+      "strategic",
+      "financial"
+     ],
+     "hop_count": 1,
+     "fire_count": 144,
+     "fire_rate": 0.288,
+     "combined_probability_low": 0.019559168152540655,
+     "combined_probability_high": 0.1877201416702195,
+     "blast_radius": [
+      1.0,
+      1.0
+     ],
+     "onset_window_days": [
+      7.0,
+      30.0
+     ],
+     "trail": [
+      {
+       "from": "strategic",
+       "to": "financial",
+       "sampled_probability": 0.4243034502423939,
+       "propagation_strength": {
+        "low": 0.2,
+        "high": 0.45
+       }
+      }
+     ]
+    },
+    {
+     "domains": [
+      "strategic",
+      "financial",
+      "regulatory"
+     ],
+     "hop_count": 2,
+     "fire_count": 59,
+     "fire_rate": 0.118,
+     "combined_probability_low": 0.0024625484080322835,
+     "combined_probability_high": 0.2922022194074393,
+     "blast_radius": [
+      2.0,
+      2.5
+     ],
+     "onset_window_days": [
+      14.0,
+      75.0
+     ],
+     "trail": [
+      {
+       "from": "strategic",
+       "to": "financial",
+       "sampled_probability": 0.3882443758994385,
+       "propagation_strength": {
+        "low": 0.2,
+        "high": 0.45
+       }
+      },
+      {
+       "from": "financial",
+       "to": "regulatory",
+       "sampled_probability": 0.3047259127282963,
+       "propagation_strength": {
+        "low": 0.2,
+        "high": 0.45
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "graph": "graph_7_edges",
+   "seed": 7,
+   "origin": "ai_specific",
+   "max_depth": 3,
+   "n_trials": 500,
+   "chains": [
+    {
+     "domains": [
+      "ai_specific",
+      "cyber"
+     ],
+     "hop_count": 1,
+     "fire_count": 222,
+     "fire_rate": 0.444,
+     "combined_probability_low": 0.029710369070101265,
+     "combined_probability_high": 0.2606413206813718,
+     "blast_radius": [
+      1.0,
+      1.0
+     ],
+     "onset_window_days": [
+      7.0,
+      30.0
+     ],
+     "trail": [
+      {
+       "from": "ai_specific",
+       "to": "cyber",
+       "sampled_probability": 0.5691641402908727,
+       "propagation_strength": {
+        "low": 0.3,
+        "high": 0.6
+       }
+      }
+     ]
+    },
+    {
+     "domains": [
+      "ai_specific",
+      "operational"
+     ],
+     "hop_count": 1,
+     "fire_count": 189,
+     "fire_rate": 0.378,
+     "combined_probability_low": 0.027890055542067044,
+     "combined_probability_high": 0.217824105232279,
+     "blast_radius": [
+      1.0,
+      1.0
+     ],
+     "onset_window_days": [
+      7.0,
+      30.0
+     ],
+     "trail": [
+      {
+       "from": "ai_specific",
+       "to": "operational",
+       "sampled_probability": 0.39757274557242867,
+       "propagation_strength": {
+        "low": 0.25,
+        "high": 0.5
+       }
+      }
+     ]
+    },
+    {
+     "domains": [
+      "ai_specific",
+      "cyber",
+      "operational"
+     ],
+     "hop_count": 2,
+     "fire_count": 108,
+     "fire_rate": 0.216,
+     "combined_probability_low": 0.004288567713540803,
+     "combined_probability_high": 0.2940282387129478,
+     "blast_radius": [
+      2.0,
+      2.5
+     ],
+     "onset_window_days": [
+      14.0,
+      75.0
+     ],
+     "trail": [
+      {
+       "from": "ai_specific",
+       "to": "cyber",
+       "sampled_probability": 0.47091574435778316,
+       "propagation_strength": {
+        "low": 0.3,
+        "high": 0.6
+       }
+      },
+      {
+       "from": "cyber",
+       "to": "operational",
+       "sampled_probability": 0.6283717054233573,
+       "propagation_strength": {
+        "low": 0.35,
+        "high": 0.65
+       }
+      }
+     ]
+    },
+    {
+     "domains": [
+      "ai_specific",
+      "operational",
+      "financial"
+     ],
+     "hop_count": 2,
+     "fire_count": 76,
+     "fire_rate": 0.152,
+     "combined_probability_low": 0.004263864838325249,
+     "combined_probability_high": 0.29400353583773225,
+     "blast_radius": [
+      2.0,
+      2.5
+     ],
+     "onset_window_days": [
+      14.0,
+      75.0
+     ],
+     "trail": [
+      {
+       "from": "ai_specific",
+       "to": "operational",
+       "sampled_probability": 0.37583411199660177,
+       "propagation_strength": {
+        "low": 0.25,
+        "high": 0.5
+       }
+      },
+      {
+       "from": "operational",
+       "to": "financial",
+       "sampled_probability": 0.5081427041372863,
+       "propagation_strength": {
+        "low": 0.25,
+        "high": 0.55
+       }
+      }
+     ]
+    },
+    {
+     "domains": [
+      "ai_specific",
+      "cyber",
+      "financial"
+     ],
+     "hop_count": 2,
+     "fire_count": 63,
+     "fire_rate": 0.126,
+     "combined_probability_low": 0.002390166838990071,
+     "combined_probability_high": 0.2921298378383971,
+     "blast_radius": [
+      2.0,
+      2.5
+     ],
+     "onset_window_days": [
+      14.0,
+      75.0
+     ],
+     "trail": [
+      {
+       "from": "ai_specific",
+       "to": "cyber",
+       "sampled_probability": 0.4005228060101383,
+       "propagation_strength": {
+        "low": 0.3,
+        "high": 0.6
+       }
+      },
+      {
+       "from": "cyber",
+       "to": "financial",
+       "sampled_probability": 0.28792499341322075,
+       "propagation_strength": {
+        "low": 0.15,
+        "high": 0.4
+       }
+      }
+     ]
+    },
+    {
+     "domains": [
+      "ai_specific",
+      "cyber",
+      "operational",
+      "financial"
+     ],
+     "hop_count": 3,
+     "fire_count": 37,
+     "fire_rate": 0.074,
+     "combined_probability_low": 0.0009644025250336585,
+     "combined_probability_high": 0.43468368440968885,
+     "blast_radius": [
+      3.0,
+      4.0
+     ],
+     "onset_window_days": [
+      21.0,
+      135.0
+     ],
+     "trail": [
+      {
+       "from": "ai_specific",
+       "to": "cyber",
+       "sampled_probability": 0.5909722720746513,
+       "propagation_strength": {
+        "low": 0.3,
+        "high": 0.6
+       }
+      },
+      {
+       "from": "cyber",
+       "to": "operational",
+       "sampled_probability": 0.49921551326585456,
+       "propagation_strength": {
+        "low": 0.35,
+        "high": 0.65
+       }
+      },
+      {
+       "from": "operational",
+       "to": "financial",
+       "sampled_probability": 0.3446052443303144,
+       "propagation_strength": {
+        "low": 0.25,
+        "high": 0.55
+       }
+      }
+     ]
+    },
+    {
+     "domains": [
+      "ai_specific",
+      "operational",
+      "financial",
+      "regulatory"
+     ],
+     "hop_count": 3,
+     "fire_count": 32,
+     "fire_rate": 0.064,
+     "combined_probability_low": 0.0005983048558578785,
+     "combined_probability_high": 0.4343175867405131,
+     "blast_radius": [
+      3.0,
+      4.0
+     ],
+     "onset_window_days": [
+      21.0,
+      135.0
+     ],
+     "trail": [
+      {
+       "from": "ai_specific",
+       "to": "operational",
+       "sampled_probability": 0.492890177115395,
+       "propagation_strength": {
+        "low": 0.25,
+        "high": 0.5
+       }
+      },
+      {
+       "from": "operational",
+       "to": "financial",
+       "sampled_probability": 0.31087352566405485,
+       "propagation_strength": {
+        "low": 0.25,
+        "high": 0.55
+       }
+      },
+      {
+       "from": "financial",
+       "to": "regulatory",
+       "sampled_probability": 0.4288660992809771,
+       "propagation_strength": {
+        "low": 0.2,
+        "high": 0.45
+       }
+      }
+     ]
+    },
+    {
+     "domains": [
+      "ai_specific",
+      "cyber",
+      "financial",
+      "regulatory"
+     ],
+     "hop_count": 3,
+     "fire_count": 25,
+     "fire_rate": 0.05,
+     "combined_probability_low": 0.00045781440585390687,
+     "combined_probability_high": 0.4341770962905091,
+     "blast_radius": [
+      3.0,
+      4.0
+     ],
+     "onset_window_days": [
+      21.0,
+      135.0
+     ],
+     "trail": [
+      {
+       "from": "ai_specific",
+       "to": "cyber",
+       "sampled_probability": 0.33996199270490346,
+       "propagation_strength": {
+        "low": 0.3,
+        "high": 0.6
+       }
+      },
+      {
+       "from": "cyber",
+       "to": "financial",
+       "sampled_probability": 0.3765980913500643,
+       "propagation_strength": {
+        "low": 0.15,
+        "high": 0.4
+       }
+      },
+      {
+       "from": "financial",
+       "to": "regulatory",
+       "sampled_probability": 0.4081985775005169,
+       "propagation_strength": {
+        "low": 0.2,
+        "high": 0.45
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "graph": "graph_8_edges",
+   "seed": 42,
+   "origin": "financial",
+   "max_depth": 3,
+   "n_trials": 500,
+   "chains": [
+    {
+     "domains": [
+      "financial",
+      "operational"
+     ],
+     "hop_count": 1,
+     "fire_count": 236,
+     "fire_rate": 0.472,
+     "combined_probability_low": 0.031744779872975824,
+     "combined_probability_high": 0.26055996093206923,
+     "blast_radius": [
+      1.0,
+      1.0
+     ],
+     "onset_window_days": [
+      7.0,
+      30.0
+     ],
+     "trail": [
+      {
+       "from": "financial",
+       "to": "operational",
+       "sampled_probability": 0.546828483981249,
+       "propagation_strength": {
+        "low": 0.3,
+        "high": 0.6
+       }
+      }
+     ]
+    },
+    {
+     "domains": [
+      "financial",
+      "regulatory"
+     ],
+     "hop_count": 1,
+     "fire_count": 165,
+     "fire_rate": 0.33,
+     "combined_probability_low": 0.02067750658956493,
+     "combined_probability_high": 0.19737366456376132,
+     "blast_radius": [
+      1.0,
+      1.0
+     ],
+     "onset_window_days": [
+      7.0,
+      30.0
+     ],
+     "trail": [
+      {
+       "from": "financial",
+       "to": "regulatory",
+       "sampled_probability": 0.2486596769629919,
+       "propagation_strength": {
+        "low": 0.2,
+        "high": 0.45
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "graph": "graph_8_edges",
+   "seed": 42,
+   "origin": "cyber",
+   "max_depth": 3,
+   "n_trials": 500,
+   "chains": [
+    {
+     "domains": [
+      "cyber",
+      "operational"
+     ],
+     "hop_count": 1,
+     "fire_count": 248,
+     "fire_rate": 0.496,
+     "combined_probability_low": 0.037516974777183604,
+     "combined_probability_high": 0.28243367208402914,
+     "blast_radius": [
+      1.0,
+      1.0
+     ],
+     "onset_window_days": [
+      7.0,
+      30.0
+     ],
+     "trail": [
+      {
+       "from": "cyber",
+       "to": "operational",
+       "sampled_probability": 0.40839161235559024,
+       "propagation_strength": {
+        "low": 0.35,
+        "high": 0.65
+       }
+      }
+     ]
+    },
+    {
+     "domains": [
+      "cyber",
+      "financial"
+     ],
+     "hop_count": 1,
+     "fire_count": 126,
+     "fire_rate": 0.252,
+     "combined_probability_low": 0.017128224864656066,
+     "combined_probability_high": 0.17712822486465607,
+     "blast_radius": [
+      1.0,
+      1.0
+     ],
+     "onset_window_days": [
+      7.0,
+      30.0
+     ],
+     "trail": [
+      {
+       "from": "cyber",
+       "to": "financial",
+       "sampled_probability": 0.3556904033177075,
+       "propagation_strength": {
+        "low": 0.15,
+        "high": 0.4
+       }
+      }
+     ]
+    },
+    {
+     "domains": [
+      "cyber",
+      "operational",
+      "financial"
+     ],
+     "hop_count": 2,
+     "fire_count": 112,
+     "fire_rate": 0.224,
+     "combined_probability_low": 0.004156348652896481,
+     "combined_probability_high": 0.3147371898861238,
+     "blast_radius": [
+      2.0,
+      2.5
+     ],
+     "onset_window_days": [
+      14.0,
+      75.0
+     ],
+     "trail": [
+      {
+       "from": "cyber",
+       "to": "operational",
+       "sampled_probability": 0.4838468826722092,
+       "propagation_strength": {
+        "low": 0.35,
+        "high": 0.65
+       }
+      },
+      {
+       "from": "operational",
+       "to": "financial",
+       "sampled_probability": 0.4390847779356666,
+       "propagation_strength": {
+        "low": 0.25,
+        "high": 0.55
+       }
+      }
+     ]
+    },
+    {
+     "domains": [
+      "cyber",
+      "financial",
+      "operational"
+     ],
+     "hop_count": 2,
+     "fire_count": 70,
+     "fire_rate": 0.14,
+     "combined_probability_low": 0.003385533019055198,
+     "combined_probability_high": 0.2931252040184622,
+     "blast_radius": [
+      2.0,
+      2.5
+     ],
+     "onset_window_days": [
+      14.0,
+      75.0
+     ],
+     "trail": [
+      {
+       "from": "cyber",
+       "to": "financial",
+       "sampled_probability": 0.16663971423879453,
+       "propagation_strength": {
+        "low": 0.15,
+        "high": 0.4
+       }
+      },
+      {
+       "from": "financial",
+       "to": "operational",
+       "sampled_probability": 0.5473992571369024,
+       "propagation_strength": {
+        "low": 0.3,
+        "high": 0.6
+       }
+      }
+     ]
+    },
+    {
+     "domains": [
+      "cyber",
+      "financial",
+      "regulatory"
+     ],
+     "hop_count": 2,
+     "fire_count": 43,
+     "fire_rate": 0.086,
+     "combined_probability_low": 0.002785517455205222,
+     "combined_probability_high": 0.29252518845461223,
+     "blast_radius": [
+      2.0,
+      2.5
+     ],
+     "onset_window_days": [
+      14.0,
+      75.0
+     ],
+     "trail": [
+      {
+       "from": "cyber",
+       "to": "financial",
+       "sampled_probability": 0.2928081629356932,
+       "propagation_strength": {
+        "low": 0.15,
+        "high": 0.4
+       }
+      },
+      {
+       "from": "financial",
+       "to": "regulatory",
+       "sampled_probability": 0.2934035346148929,
+       "propagation_strength": {
+        "low": 0.2,
+        "high": 0.45
+       }
+      }
+     ]
+    },
+    {
+     "domains": [
+      "cyber",
+      "operational",
+      "financial",
+      "regulatory"
+     ],
+     "hop_count": 3,
+     "fire_count": 32,
+     "fire_rate": 0.064,
+     "combined_probability_low": 0.0008411309013439672,
+     "combined_probability_high": 0.43456041278599916,
+     "blast_radius": [
+      3.0,
+      4.0
+     ],
+     "onset_window_days": [
+      21.0,
+      135.0
+     ],
+     "trail": [
+      {
+       "from": "cyber",
+       "to": "operational",
+       "sampled_probability": 0.582296424842553,
+       "propagation_strength": {
+        "low": 0.35,
+        "high": 0.65
+       }
+      },
+      {
+       "from": "operational",
+       "to": "financial",
+       "sampled_probability": 0.5195099642084609,
+       "propagation_strength": {
+        "low": 0.25,
+        "high": 0.55
+       }
+      },
+      {
+       "from": "financial",
+       "to": "regulatory",
+       "sampled_probability": 0.2910480044430135,
+       "propagation_strength": {
+        "low": 0.2,
+        "high": 0.45
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "graph": "graph_8_edges",
+   "seed": 42,
+   "origin": "operational",
+   "max_depth": 3,
+   "n_trials": 500,
+   "chains": [
+    {
+     "domains": [
+      "operational",
+      "financial"
+     ],
+     "hop_count": 1,
+     "fire_count": 189,
+     "fire_rate": 0.378,
+     "combined_probability_low": 0.028056703657928707,
+     "combined_probability_high": 0.23265763520737046,
+     "blast_radius": [
+      1.0,
+      1.0
+     ],
+     "onset_window_days": [
+      7.0,
+      30.0
+     ],
+     "trail": [
+      {
+       "from": "operational",
+       "to": "financial",
+       "sampled_probability": 0.540252919730263,
+       "propagation_strength": {
+        "low": 0.25,
+        "high": 0.55
+       }
+      }
+     ]
+    },
+    {
+     "domains": [
+      "operational",
+      "financial",
+      "regulatory"
+     ],
+     "hop_count": 2,
+     "fire_count": 62,
+     "fire_rate": 0.124,
+     "combined_probability_low": 0.0031183156234625975,
+     "combined_probability_high": 0.2928579866228696,
+     "blast_radius": [
+      2.0,
+      2.5
+     ],
+     "onset_window_days": [
+      14.0,
+      75.0
+     ],
+     "trail": [
+      {
+       "from": "operational",
+       "to": "financial",
+       "sampled_probability": 0.3000918759723112,
+       "propagation_strength": {
+        "low": 0.25,
+        "high": 0.55
+       }
+      },
+      {
+       "from": "financial",
+       "to": "regulatory",
+       "sampled_probability": 0.3805898376491126,
+       "propagation_strength": {
+        "low": 0.2,
+        "high": 0.45
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "graph": "graph_8_edges",
+   "seed": 42,
+   "origin": "regulatory",
+   "max_depth": 3,
+   "n_trials": 500,
+   "chains": []
+  },
+  {
+   "graph": "graph_8_edges",
+   "seed": 42,
+   "origin": "strategic",
+   "max_depth": 3,
+   "n_trials": 500,
+   "chains": [
+    {
+     "domains": [
+      "strategic",
+      "financial"
+     ],
+     "hop_count": 1,
+     "fire_count": 180,
+     "fire_rate": 0.36,
+     "combined_probability_low": 0.022573035762240262,
+     "combined_probability_high": 0.18257303576224027,
+     "blast_radius": [
+      1.0,
+      1.0
+     ],
+     "onset_window_days": [
+      7.0,
+      30.0
+     ],
+     "trail": [
+      {
+       "from": "strategic",
+       "to": "financial",
+       "sampled_probability": 0.4056904033177075,
+       "propagation_strength": {
+        "low": 0.2,
+        "high": 0.45
+       }
+      }
+     ]
+    },
+    {
+     "domains": [
+      "strategic",
+      "financial",
+      "operational"
+     ],
+     "hop_count": 2,
+     "fire_count": 87,
+     "fire_rate": 0.174,
+     "combined_probability_low": 0.0036399929188450364,
+     "combined_probability_high": 0.29337966391825204,
+     "blast_radius": [
+      2.0,
+      2.5
+     ],
+     "onset_window_days": [
+      14.0,
+      75.0
+     ],
+     "trail": [
+      {
+       "from": "strategic",
+       "to": "financial",
+       "sampled_probability": 0.29261492650871723,
+       "propagation_strength": {
+        "low": 0.2,
+        "high": 0.45
+       }
+      },
+      {
+       "from": "financial",
+       "to": "operational",
+       "sampled_probability": 0.3389764516006415,
+       "propagation_strength": {
+        "low": 0.3,
+        "high": 0.6
+       }
+      }
+     ]
+    },
+    {
+     "domains": [
+      "strategic",
+      "financial",
+      "regulatory"
+     ],
+     "hop_count": 2,
+     "fire_count": 52,
+     "fire_rate": 0.104,
+     "combined_probability_low": 0.003042238313473389,
+     "combined_probability_high": 0.2927819093128804,
+     "blast_radius": [
+      2.0,
+      2.5
+     ],
+     "onset_window_days": [
+      14.0,
+      75.0
+     ],
+     "trail": [
+      {
+       "from": "strategic",
+       "to": "financial",
+       "sampled_probability": 0.4080649503488003,
+       "propagation_strength": {
+        "low": 0.2,
+        "high": 0.45
+       }
+      },
+      {
+       "from": "financial",
+       "to": "regulatory",
+       "sampled_probability": 0.27208202598256104,
+       "propagation_strength": {
+        "low": 0.2,
+        "high": 0.45
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "graph": "graph_8_edges",
+   "seed": 42,
+   "origin": "ai_specific",
+   "max_depth": 3,
+   "n_trials": 500,
+   "chains": [
+    {
+     "domains": [
+      "ai_specific",
+      "cyber"
+     ],
+     "hop_count": 1,
+     "fire_count": 234,
+     "fire_rate": 0.468,
+     "combined_probability_low": 0.030602376246235394,
+     "combined_probability_high": 0.24383469223403015,
+     "blast_radius": [
+      1.0,
+      1.0
+     ],
+     "onset_window_days": [
+      7.0,
+      30.0
+     ],
+     "trail": [
+      {
+       "from": "ai_specific",
+       "to": "cyber",
+       "sampled_probability": 0.5813479364924948,
+       "propagation_strength": {
+        "low": 0.3,
+        "high": 0.6
+       }
+      }
+     ]
+    },
+    {
+     "domains": [
+      "ai_specific",
+      "operational"
+     ],
+     "hop_count": 1,
+     "fire_count": 192,
+     "fire_rate": 0.384,
+     "combined_probability_low": 0.024572493064318194,
+     "combined_probability_high": 0.21027554455228356,
+     "blast_radius": [
+      1.0,
+      1.0
+     ],
+     "onset_window_days": [
+      7.0,
+      30.0
+     ],
+     "trail": [
+      {
+       "from": "ai_specific",
+       "to": "operational",
+       "sampled_probability": 0.4918774331085525,
+       "propagation_strength": {
+        "low": 0.25,
+        "high": 0.5
+       }
+      }
+     ]
+    },
+    {
+     "domains": [
+      "ai_specific",
+      "cyber",
+      "operational"
+     ],
+     "hop_count": 2,
+     "fire_count": 102,
+     "fire_rate": 0.204,
+     "combined_probability_low": 0.004330811695595516,
+     "combined_probability_high": 0.2940704826950025,
+     "blast_radius": [
+      2.0,
+      2.5
+     ],
+     "onset_window_days": [
+      14.0,
+      75.0
+     ],
+     "trail": [
+      {
+       "from": "ai_specific",
+       "to": "cyber",
+       "sampled_probability": 0.47136979552283176,
+       "propagation_strength": {
+        "low": 0.3,
+        "high": 0.6
+       }
+      },
+      {
+       "from": "cyber",
+       "to": "operational",
+       "sampled_probability": 0.4620842415378715,
+       "propagation_strength": {
+        "low": 0.35,
+        "high": 0.65
+       }
+      }
+     ]
+    },
+    {
+     "domains": [
+      "ai_specific",
+      "operational",
+      "financial"
+     ],
+     "hop_count": 2,
+     "fire_count": 84,
+     "fire_rate": 0.168,
+     "combined_probability_low": 0.003962415992389501,
+     "combined_probability_high": 0.2937020869917965,
+     "blast_radius": [
+      2.0,
+      2.5
+     ],
+     "onset_window_days": [
+      14.0,
+      75.0
+     ],
+     "trail": [
+      {
+       "from": "ai_specific",
+       "to": "operational",
+       "sampled_probability": 0.49794361898217765,
+       "propagation_strength": {
+        "low": 0.25,
+        "high": 0.5
+       }
+      },
+      {
+       "from": "operational",
+       "to": "financial",
+       "sampled_probability": 0.547925374579152,
+       "propagation_strength": {
+        "low": 0.25,
+        "high": 0.55
+       }
+      }
+     ]
+    },
+    {
+     "domains": [
+      "ai_specific",
+      "cyber",
+      "financial"
+     ],
+     "hop_count": 2,
+     "fire_count": 55,
+     "fire_rate": 0.11,
+     "combined_probability_low": 0.003214145601416085,
+     "combined_probability_high": 0.2929538166008231,
+     "blast_radius": [
+      2.0,
+      2.5
+     ],
+     "onset_window_days": [
+      14.0,
+      75.0
+     ],
+     "trail": [
+      {
+       "from": "ai_specific",
+       "to": "cyber",
+       "sampled_probability": 0.5224843898194546,
+       "propagation_strength": {
+        "low": 0.3,
+        "high": 0.6
+       }
+      },
+      {
+       "from": "cyber",
+       "to": "financial",
+       "sampled_probability": 0.380166464568392,
+       "propagation_strength": {
+        "low": 0.15,
+        "high": 0.4
+       }
+      }
+     ]
+    },
+    {
+     "domains": [
+      "ai_specific",
+      "cyber",
+      "operational",
+      "financial"
+     ],
+     "hop_count": 3,
+     "fire_count": 51,
+     "fire_rate": 0.102,
+     "combined_probability_low": 0.001099525385154898,
+     "combined_probability_high": 0.4348188072698101,
+     "blast_radius": [
+      3.0,
+      4.0
+     ],
+     "onset_window_days": [
+      21.0,
+      135.0
+     ],
+     "trail": [
+      {
+       "from": "ai_specific",
+       "to": "cyber",
+       "sampled_probability": 0.4903620794855391,
+       "propagation_strength": {
+        "low": 0.3,
+        "high": 0.6
+       }
+      },
+      {
+       "from": "cyber",
+       "to": "operational",
+       "sampled_probability": 0.6377627818533729,
+       "propagation_strength": {
+        "low": 0.35,
+        "high": 0.65
+       }
+      },
+      {
+       "from": "operational",
+       "to": "financial",
+       "sampled_probability": 0.3353622625335476,
+       "propagation_strength": {
+        "low": 0.25,
+        "high": 0.55
+       }
+      }
+     ]
+    },
+    {
+     "domains": [
+      "ai_specific",
+      "cyber",
+      "financial",
+      "operational"
+     ],
+     "hop_count": 3,
+     "fire_count": 35,
+     "fire_rate": 0.07,
+     "combined_probability_low": 0.0008733347799653179,
+     "combined_probability_high": 0.4345926166646205,
+     "blast_radius": [
+      3.0,
+      4.0
+     ],
+     "onset_window_days": [
+      21.0,
+      135.0
+     ],
+     "trail": [
+      {
+       "from": "ai_specific",
+       "to": "cyber",
+       "sampled_probability": 0.31996765708655345,
+       "propagation_strength": {
+        "low": 0.3,
+        "high": 0.6
+       }
+      },
+      {
+       "from": "cyber",
+       "to": "financial",
+       "sampled_probability": 0.3561660476140853,
+       "propagation_strength": {
+        "low": 0.15,
+        "high": 0.4
+       }
+      },
+      {
+       "from": "financial",
+       "to": "operational",
+       "sampled_probability": 0.5762911417462351,
+       "propagation_strength": {
+        "low": 0.3,
+        "high": 0.6
+       }
+      }
+     ]
+    },
+    {
+     "domains": [
+      "ai_specific",
+      "cyber",
+      "financial",
+      "regulatory"
+     ],
+     "hop_count": 3,
+     "fire_count": 23,
+     "fire_rate": 0.046,
+     "combined_probability_low": 0.00048081914151915095,
+     "combined_probability_high": 0.43420010102617435,
+     "blast_radius": [
+      3.0,
+      4.0
+     ],
+     "onset_window_days": [
+      21.0,
+      135.0
+     ],
+     "trail": [
+      {
+       "from": "ai_specific",
+       "to": "cyber",
+       "sampled_probability": 0.40165669068288146,
+       "propagation_strength": {
+        "low": 0.3,
+        "high": 0.6
+       }
+      },
+      {
+       "from": "cyber",
+       "to": "financial",
+       "sampled_probability": 0.3818651146260067,
+       "propagation_strength": {
+        "low": 0.15,
+        "high": 0.4
+       }
+      },
+      {
+       "from": "financial",
+       "to": "regulatory",
+       "sampled_probability": 0.34961929788943413,
+       "propagation_strength": {
+        "low": 0.2,
+        "high": 0.45
+       }
+      }
+     ]
+    },
+    {
+     "domains": [
+      "ai_specific",
+      "operational",
+      "financial",
+      "regulatory"
+     ],
+     "hop_count": 3,
+     "fire_count": 18,
+     "fire_rate": 0.036,
+     "combined_probability_low": 0.0004651234311152108,
+     "combined_probability_high": 0.4341844053157704,
+     "blast_radius": [
+      3.0,
+      4.0
+     ],
+     "onset_window_days": [
+      21.0,
+      135.0
+     ],
+     "trail": [
+      {
+       "from": "ai_specific",
+       "to": "operational",
+       "sampled_probability": 0.4435803540354608,
+       "propagation_strength": {
+        "low": 0.25,
+        "high": 0.5
+       }
+      },
+      {
+       "from": "operational",
+       "to": "financial",
+       "sampled_probability": 0.5195099642084609,
+       "propagation_strength": {
+        "low": 0.25,
+        "high": 0.55
+       }
+      },
+      {
+       "from": "financial",
+       "to": "regulatory",
+       "sampled_probability": 0.2910480044430135,
+       "propagation_strength": {
+        "low": 0.2,
+        "high": 0.45
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "graph": "graph_8_edges",
+   "seed": 7,
+   "origin": "financial",
+   "max_depth": 3,
+   "n_trials": 500,
+   "chains": [
+    {
+     "domains": [
+      "financial",
+      "operational"
+     ],
+     "hop_count": 1,
+     "fire_count": 234,
+     "fire_rate": 0.468,
+     "combined_probability_low": 0.03284702010288673,
+     "combined_probability_high": 0.2565874798340853,
+     "blast_radius": [
+      1.0,
+      1.0
+     ],
+     "onset_window_days": [
+      7.0,
+      30.0
+     ],
+     "trail": [
+      {
+       "from": "financial",
+       "to": "operational",
+       "sampled_probability": 0.3480636101573534,
+       "propagation_strength": {
+        "low": 0.3,
+        "high": 0.6
+       }
+      }
+     ]
+    },
+    {
+     "domains": [
+      "financial",
+      "regulatory"
+     ],
+     "hop_count": 1,
+     "fire_count": 176,
+     "fire_rate": 0.352,
+     "combined_probability_low": 0.02251339214021516,
+     "combined_probability_high": 0.1878151159601622,
+     "blast_radius": [
+      1.0,
+      1.0
+     ],
+     "onset_window_days": [
+      7.0,
+      30.0
+     ],
+     "trail": [
+      {
+       "from": "financial",
+       "to": "regulatory",
+       "sampled_probability": 0.4243034502423939,
+       "propagation_strength": {
+        "low": 0.2,
+        "high": 0.45
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "graph": "graph_8_edges",
+   "seed": 7,
+   "origin": "cyber",
+   "max_depth": 3,
+   "n_trials": 500,
+   "chains": [
+    {
+     "domains": [
+      "cyber",
+      "operational"
+     ],
+     "hop_count": 1,
+     "fire_count": 256,
+     "fire_rate": 0.512,
+     "combined_probability_low": 0.033776652296562855,
+     "combined_probability_high": 0.26545075416750824,
+     "blast_radius": [
+      1.0,
+      1.0
+     ],
+     "onset_window_days": [
+      7.0,
+      30.0
+     ],
+     "trail": [
+      {
+       "from": "cyber",
+       "to": "operational",
+       "sampled_probability": 0.6191641402908727,
+       "propagation_strength": {
+        "low": 0.35,
+        "high": 0.65
+       }
+      }
+     ]
+    },
+    {
+     "domains": [
+      "cyber",
+      "financial"
+     ],
+     "hop_count": 1,
+     "fire_count": 128,
+     "fire_rate": 0.256,
+     "combined_probability_low": 0.018664271032770907,
+     "combined_probability_high": 0.1786642710327709,
+     "blast_radius": [
+      1.0,
+      1.0
+     ],
+     "onset_window_days": [
+      7.0,
+      30.0
+     ],
+     "trail": [
+      {
+       "from": "cyber",
+       "to": "financial",
+       "sampled_probability": 0.24304631814130098,
+       "propagation_strength": {
+        "low": 0.15,
+        "high": 0.4
+       }
+      }
+     ]
+    },
+    {
+     "domains": [
+      "cyber",
+      "operational",
+      "financial"
+     ],
+     "hop_count": 2,
+     "fire_count": 100,
+     "fire_rate": 0.2,
+     "combined_probability_low": 0.004360750074240305,
+     "combined_probability_high": 0.2941004210736473,
+     "blast_radius": [
+      2.0,
+      2.5
+     ],
+     "onset_window_days": [
+      14.0,
+      75.0
+     ],
+     "trail": [
+      {
+       "from": "cyber",
+       "to": "operational",
+       "sampled_probability": 0.5991657596789552,
+       "propagation_strength": {
+        "low": 0.35,
+        "high": 0.65
+       }
+      },
+      {
+       "from": "operational",
+       "to": "financial",
+       "sampled_probability": 0.4118564976842304,
+       "propagation_strength": {
+        "low": 0.25,
+        "high": 0.55
+       }
+      }
+     ]
+    },
+    {
+     "domains": [
+      "cyber",
+      "financial",
+      "operational"
+     ],
+     "hop_count": 2,
+     "fire_count": 52,
+     "fire_rate": 0.104,
+     "combined_probability_low": 0.004097971385459587,
+     "combined_probability_high": 0.2938376423848666,
+     "blast_radius": [
+      2.0,
+      2.5
+     ],
+     "onset_window_days": [
+      14.0,
+      75.0
+     ],
+     "trail": [
+      {
+       "from": "cyber",
+       "to": "financial",
+       "sampled_probability": 0.2924297869648193,
+       "propagation_strength": {
+        "low": 0.15,
+        "high": 0.4
+       }
+      },
+      {
+       "from": "financial",
+       "to": "operational",
+       "sampled_probability": 0.5783717054233573,
+       "propagation_strength": {
+        "low": 0.3,
+        "high": 0.6
+       }
+      }
+     ]
+    },
+    {
+     "domains": [
+      "cyber",
+      "financial",
+      "regulatory"
+     ],
+     "hop_count": 2,
+     "fire_count": 47,
+     "fire_rate": 0.094,
+     "combined_probability_low": 0.002816642589923979,
+     "combined_probability_high": 0.292556313589331,
+     "blast_radius": [
+      2.0,
+      2.5
+     ],
+     "onset_window_days": [
+      14.0,
+      75.0
+     ],
+     "trail": [
+      {
+       "from": "cyber",
+       "to": "financial",
+       "sampled_probability": 0.18330166058741956,
+       "propagation_strength": {
+        "low": 0.15,
+        "high": 0.4
+       }
+      },
+      {
+       "from": "financial",
+       "to": "regulatory",
+       "sampled_probability": 0.42659809135006427,
+       "propagation_strength": {
+        "low": 0.2,
+        "high": 0.45
+       }
+      }
+     ]
+    },
+    {
+     "domains": [
+      "cyber",
+      "operational",
+      "financial",
+      "regulatory"
+     ],
+     "hop_count": 3,
+     "fire_count": 36,
+     "fire_rate": 0.072,
+     "combined_probability_low": 0.0005103815681160029,
+     "combined_probability_high": 0.4342296634527712,
+     "blast_radius": [
+      3.0,
+      4.0
+     ],
+     "onset_window_days": [
+      21.0,
+      135.0
+     ],
+     "trail": [
+      {
+       "from": "cyber",
+       "to": "operational",
+       "sampled_probability": 0.6409722720746514,
+       "propagation_strength": {
+        "low": 0.35,
+        "high": 0.65
+       }
+      },
+      {
+       "from": "operational",
+       "to": "financial",
+       "sampled_probability": 0.3992155132658546,
+       "propagation_strength": {
+        "low": 0.25,
+        "high": 0.55
+       }
+      },
+      {
+       "from": "financial",
+       "to": "regulatory",
+       "sampled_probability": 0.2788377036085954,
+       "propagation_strength": {
+        "low": 0.2,
+        "high": 0.45
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "graph": "graph_8_edges",
+   "seed": 7,
+   "origin": "operational",
+   "max_depth": 3,
+   "n_trials": 500,
+   "chains": [
+    {
+     "domains": [
+      "operational",
+      "financial"
+     ],
+     "hop_count": 1,
+     "fire_count": 188,
+     "fire_rate": 0.376,
+     "combined_probability_low": 0.027463566475932885,
+     "combined_probability_high": 0.2180715791028229,
+     "blast_radius": [
+      1.0,
+      1.0
+     ],
+     "onset_window_days": [
+      7.0,
+      30.0
+     ],
+     "trail": [
+      {
+       "from": "operational",
+       "to": "financial",
+       "sampled_probability": 0.5191641402908727,
+       "propagation_strength": {
+        "low": 0.25,
+        "high": 0.55
+       }
+      }
+     ]
+    },
+    {
+     "domains": [
+      "operational",
+      "financial",
+      "regulatory"
+     ],
+     "hop_count": 2,
+     "fire_count": 67,
+     "fire_rate": 0.134,
+     "combined_probability_low": 0.003049056031270425,
+     "combined_probability_high": 0.29278872703067743,
+     "blast_radius": [
+      2.0,
+      2.5
+     ],
+     "onset_window_days": [
+      14.0,
+      75.0
+     ],
+     "trail": [
+      {
+       "from": "operational",
+       "to": "financial",
+       "sampled_probability": 0.42091574435778323,
+       "propagation_strength": {
+        "low": 0.25,
+        "high": 0.55
+       }
+      },
+      {
+       "from": "financial",
+       "to": "regulatory",
+       "sampled_probability": 0.4319764211861311,
+       "propagation_strength": {
+        "low": 0.2,
+        "high": 0.45
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "graph": "graph_8_edges",
+   "seed": 7,
+   "origin": "regulatory",
+   "max_depth": 3,
+   "n_trials": 500,
+   "chains": []
+  },
+  {
+   "graph": "graph_8_edges",
+   "seed": 7,
+   "origin": "strategic",
+   "max_depth": 3,
+   "n_trials": 500,
+   "chains": [
+    {
+     "domains": [
+      "strategic",
+      "financial"
+     ],
+     "hop_count": 1,
+     "fire_count": 155,
+     "fire_rate": 0.31,
+     "combined_probability_low": 0.022525527039850557,
+     "combined_probability_high": 0.18634397110385686,
+     "blast_radius": [
+      1.0,
+      1.0
+     ],
+     "onset_window_days": [
+      7.0,
+      30.0
+     ],
+     "trail": [
+      {
+       "from": "strategic",
+       "to": "financial",
+       "sampled_probability": 0.4243034502423939,
+       "propagation_strength": {
+        "low": 0.2,
+        "high": 0.45
+       }
+      }
+     ]
+    },
+    {
+     "domains": [
+      "strategic",
+      "financial",
+      "operational"
+     ],
+     "hop_count": 2,
+     "fire_count": 76,
+     "fire_rate": 0.152,
+     "combined_probability_low": 0.003993447554181795,
+     "combined_probability_high": 0.2937331185535888,
+     "blast_radius": [
+      2.0,
+      2.5
+     ],
+     "onset_window_days": [
+      14.0,
+      75.0
+     ],
+     "trail": [
+      {
+       "from": "strategic",
+       "to": "financial",
+       "sampled_probability": 0.28466502084505463,
+       "propagation_strength": {
+        "low": 0.2,
+        "high": 0.45
+       }
+      },
+      {
+       "from": "financial",
+       "to": "operational",
+       "sampled_probability": 0.4879835457984363,
+       "propagation_strength": {
+        "low": 0.3,
+        "high": 0.6
+       }
+      }
+     ]
+    },
+    {
+     "domains": [
+      "strategic",
+      "financial",
+      "regulatory"
+     ],
+     "hop_count": 2,
+     "fire_count": 52,
+     "fire_rate": 0.104,
+     "combined_probability_low": 0.002444432399191454,
+     "combined_probability_high": 0.29218410339859846,
+     "blast_radius": [
+      2.0,
+      2.5
+     ],
+     "onset_window_days": [
+      14.0,
+      75.0
+     ],
+     "trail": [
+      {
+       "from": "strategic",
+       "to": "financial",
+       "sampled_probability": 0.407638133065796,
+       "propagation_strength": {
+        "low": 0.2,
+        "high": 0.45
+       }
+      },
+      {
+       "from": "financial",
+       "to": "regulatory",
+       "sampled_probability": 0.33488041473685864,
+       "propagation_strength": {
+        "low": 0.2,
+        "high": 0.45
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "graph": "graph_8_edges",
+   "seed": 7,
+   "origin": "ai_specific",
+   "max_depth": 3,
+   "n_trials": 500,
+   "chains": [
+    {
+     "domains": [
+      "ai_specific",
+      "cyber"
+     ],
+     "hop_count": 1,
+     "fire_count": 248,
+     "fire_rate": 0.496,
+     "combined_probability_low": 0.029581647975466724,
+     "combined_probability_high": 0.2541799787466854,
+     "blast_radius": [
+      1.0,
+      1.0
+     ],
+     "onset_window_days": [
+      7.0,
+      30.0
+     ],
+     "trail": [
+      {
+       "from": "ai_specific",
+       "to": "cyber",
+       "sampled_probability": 0.5691641402908727,
+       "propagation_strength": {
+        "low": 0.3,
+        "high": 0.6
+       }
+      }
+     ]
+    },
+    {
+     "domains": [
+      "ai_specific",
+      "operational"
+     ],
+     "hop_count": 1,
+     "fire_count": 208,
+     "fire_rate": 0.416,
+     "combined_probability_low": 0.024975961373227364,
+     "combined_probability_high": 0.22636768234087387,
+     "blast_radius": [
+      1.0,
+      1.0
+     ],
+     "onset_window_days": [
+      7.0,
+      30.0
+     ],
+     "trail": [
+      {
+       "from": "ai_specific",
+       "to": "operational",
+       "sampled_probability": 0.46350226783546133,
+       "propagation_strength": {
+        "low": 0.25,
+        "high": 0.5
+       }
+      }
+     ]
+    },
+    {
+     "domains": [
+      "ai_specific",
+      "cyber",
+      "operational"
+     ],
+     "hop_count": 2,
+     "fire_count": 110,
+     "fire_rate": 0.22,
+     "combined_probability_low": 0.004508255592661159,
+     "combined_probability_high": 0.29424792659206817,
+     "blast_radius": [
+      2.0,
+      2.5
+     ],
+     "onset_window_days": [
+      14.0,
+      75.0
+     ],
+     "trail": [
+      {
+       "from": "ai_specific",
+       "to": "cyber",
+       "sampled_probability": 0.5232876765891447,
+       "propagation_strength": {
+        "low": 0.3,
+        "high": 0.6
+       }
+      },
+      {
+       "from": "cyber",
+       "to": "operational",
+       "sampled_probability": 0.5766371269993555,
+       "propagation_strength": {
+        "low": 0.35,
+        "high": 0.65
+       }
+      }
+     ]
+    },
+    {
+     "domains": [
+      "ai_specific",
+      "operational",
+      "financial"
+     ],
+     "hop_count": 2,
+     "fire_count": 78,
+     "fire_rate": 0.156,
+     "combined_probability_low": 0.003198341520863568,
+     "combined_probability_high": 0.2929380125202706,
+     "blast_radius": [
+      2.0,
+      2.5
+     ],
+     "onset_window_days": [
+      14.0,
+      75.0
+     ],
+     "trail": [
+      {
+       "from": "ai_specific",
+       "to": "operational",
+       "sampled_probability": 0.4381830340917514,
+       "propagation_strength": {
+        "low": 0.25,
+        "high": 0.5
+       }
+      },
+      {
+       "from": "operational",
+       "to": "financial",
+       "sampled_probability": 0.27326397170530087,
+       "propagation_strength": {
+        "low": 0.25,
+        "high": 0.55
+       }
+      }
+     ]
+    },
+    {
+     "domains": [
+      "ai_specific",
+      "cyber",
+      "financial"
+     ],
+     "hop_count": 2,
+     "fire_count": 56,
+     "fire_rate": 0.112,
+     "combined_probability_low": 0.0030115503579970504,
+     "combined_probability_high": 0.29275122135740406,
+     "blast_radius": [
+      2.0,
+      2.5
+     ],
+     "onset_window_days": [
+      14.0,
+      75.0
+     ],
+     "trail": [
+      {
+       "from": "ai_specific",
+       "to": "cyber",
+       "sampled_probability": 0.5768278728505403,
+       "propagation_strength": {
+        "low": 0.3,
+        "high": 0.6
+       }
+      },
+      {
+       "from": "cyber",
+       "to": "financial",
+       "sampled_probability": 0.27987870496946476,
+       "propagation_strength": {
+        "low": 0.15,
+        "high": 0.4
+       }
+      }
+     ]
+    },
+    {
+     "domains": [
+      "ai_specific",
+      "cyber",
+      "operational",
+      "financial"
+     ],
+     "hop_count": 3,
+     "fire_count": 42,
+     "fire_rate": 0.084,
+     "combined_probability_low": 0.0010047638233529055,
+     "combined_probability_high": 0.4347240457080081,
+     "blast_radius": [
+      3.0,
+      4.0
+     ],
+     "onset_window_days": [
+      21.0,
+      135.0
+     ],
+     "trail": [
+      {
+       "from": "ai_specific",
+       "to": "cyber",
+       "sampled_probability": 0.5909722720746513,
+       "propagation_strength": {
+        "low": 0.3,
+        "high": 0.6
+       }
+      },
+      {
+       "from": "cyber",
+       "to": "operational",
+       "sampled_probability": 0.49921551326585456,
+       "propagation_strength": {
+        "low": 0.35,
+        "high": 0.65
+       }
+      },
+      {
+       "from": "operational",
+       "to": "financial",
+       "sampled_probability": 0.3446052443303144,
+       "propagation_strength": {
+        "low": 0.25,
+        "high": 0.55
+       }
+      }
+     ]
+    },
+    {
+     "domains": [
+      "ai_specific",
+      "cyber",
+      "financial",
+      "operational"
+     ],
+     "hop_count": 3,
+     "fire_count": 31,
+     "fire_rate": 0.062,
+     "combined_probability_low": 0.0008215278357703304,
+     "combined_probability_high": 0.4345408097204255,
+     "blast_radius": [
+      3.0,
+      4.0
+     ],
+     "onset_window_days": [
+      21.0,
+      135.0
+     ],
+     "trail": [
+      {
+       "from": "ai_specific",
+       "to": "cyber",
+       "sampled_probability": 0.48074172870024484,
+       "propagation_strength": {
+        "low": 0.3,
+        "high": 0.6
+       }
+      },
+      {
+       "from": "cyber",
+       "to": "financial",
+       "sampled_probability": 0.3280906688316171,
+       "propagation_strength": {
+        "low": 0.15,
+        "high": 0.4
+       }
+      },
+      {
+       "from": "financial",
+       "to": "operational",
+       "sampled_probability": 0.5917974141899206,
+       "propagation_strength": {
+        "low": 0.3,
+        "high": 0.6
+       }
+      }
+     ]
+    },
+    {
+     "domains": [
+      "ai_specific",
+      "operational",
+      "financial",
+      "regulatory"
+     ],
+     "hop_count": 3,
+     "fire_count": 31,
+     "fire_rate": 0.062,
+     "combined_probability_low": 0.00042814321998713156,
+     "combined_probability_high": 0.4341474251046423,
+     "blast_radius": [
+      3.0,
+      4.0
+     ],
+     "onset_window_days": [
+      21.0,
+      135.0
+     ],
+     "trail": [
+      {
+       "from": "ai_specific",
+       "to": "operational",
+       "sampled_probability": 0.43103157620618116,
+       "propagation_strength": {
+        "low": 0.25,
+        "high": 0.5
+       }
+      },
+      {
+       "from": "operational",
+       "to": "financial",
+       "sampled_probability": 0.505444327140615,
+       "propagation_strength": {
+        "low": 0.25,
+        "high": 0.55
+       }
+      },
+      {
+       "from": "financial",
+       "to": "regulatory",
+       "sampled_probability": 0.2193744924343277,
+       "propagation_strength": {
+        "low": 0.2,
+        "high": 0.45
+       }
+      }
+     ]
+    },
+    {
+     "domains": [
+      "ai_specific",
+      "cyber",
+      "financial",
+      "regulatory"
+     ],
+     "hop_count": 3,
+     "fire_count": 25,
+     "fire_rate": 0.05,
+     "combined_probability_low": 0.00043598279092271763,
+     "combined_probability_high": 0.4341552646755779,
+     "blast_radius": [
+      3.0,
+      4.0
+     ],
+     "onset_window_days": [
+      21.0,
+      135.0
+     ],
+     "trail": [
+      {
+       "from": "ai_specific",
+       "to": "cyber",
+       "sampled_probability": 0.42136453002793695,
+       "propagation_strength": {
+        "low": 0.3,
+        "high": 0.6
+       }
+      },
+      {
+       "from": "cyber",
+       "to": "financial",
+       "sampled_probability": 0.3717810329873633,
+       "propagation_strength": {
+        "low": 0.15,
+        "high": 0.4
+       }
+      },
+      {
+       "from": "financial",
+       "to": "regulatory",
+       "sampled_probability": 0.38399091327215246,
+       "propagation_strength": {
+        "low": 0.2,
+        "high": 0.45
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

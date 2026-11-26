@@ -1,0 +1,1479 @@
+{
+ "description": "Full backtest over the 5 scenarios",
+ "source_commit": "4af97ada89cdbd4d503b774e05ff8e4dfcc4daaa",
+ "generated_on": "2026-11-26",
+ "origin": "Outputs of the original database-backed implementation at source_commit, run unchanged with the inputs below. The generating script depends on that implementation and is kept outside this repository.",
+ "environment": {
+  "python": "3.13.0",
+  "numpy": "2.3.5",
+  "pgmpy": "1.1.2"
+ },
+ "input": {
+  "graphs": {
+   "graph_7_edges": [
+    {
+     "from": "cyber",
+     "to": "operational",
+     "p_low": 0.35,
+     "p_high": 0.65
+    },
+    {
+     "from": "operational",
+     "to": "financial",
+     "p_low": 0.25,
+     "p_high": 0.55
+    },
+    {
+     "from": "financial",
+     "to": "regulatory",
+     "p_low": 0.2,
+     "p_high": 0.45
+    },
+    {
+     "from": "ai_specific",
+     "to": "cyber",
+     "p_low": 0.3,
+     "p_high": 0.6
+    },
+    {
+     "from": "ai_specific",
+     "to": "operational",
+     "p_low": 0.25,
+     "p_high": 0.5
+    },
+    {
+     "from": "cyber",
+     "to": "financial",
+     "p_low": 0.15,
+     "p_high": 0.4
+    },
+    {
+     "from": "strategic",
+     "to": "financial",
+     "p_low": 0.2,
+     "p_high": 0.45
+    }
+   ],
+   "graph_8_edges": [
+    {
+     "from": "cyber",
+     "to": "operational",
+     "p_low": 0.35,
+     "p_high": 0.65
+    },
+    {
+     "from": "operational",
+     "to": "financial",
+     "p_low": 0.25,
+     "p_high": 0.55
+    },
+    {
+     "from": "financial",
+     "to": "regulatory",
+     "p_low": 0.2,
+     "p_high": 0.45
+    },
+    {
+     "from": "ai_specific",
+     "to": "cyber",
+     "p_low": 0.3,
+     "p_high": 0.6
+    },
+    {
+     "from": "ai_specific",
+     "to": "operational",
+     "p_low": 0.25,
+     "p_high": 0.5
+    },
+    {
+     "from": "cyber",
+     "to": "financial",
+     "p_low": 0.15,
+     "p_high": 0.4
+    },
+    {
+     "from": "financial",
+     "to": "operational",
+     "p_low": 0.3,
+     "p_high": 0.6
+    },
+    {
+     "from": "strategic",
+     "to": "financial",
+     "p_low": 0.2,
+     "p_high": 0.45
+    }
+   ]
+  },
+  "scenarios": [
+   {
+    "id": "2008_financial_crisis",
+    "event_date": "2008-09-15",
+    "evidence": {
+     "financial": {
+      "liquidity_risk": "high",
+      "credit_exposure": "high",
+      "market_volatility": "high"
+     },
+     "operational": {
+      "supply_chain_fragility": "medium",
+      "process_reliability": "medium",
+      "staffing_adequacy": "medium"
+     },
+     "regulatory": {
+      "compliance_gaps": "medium",
+      "enforcement_trends": "medium",
+      "jurisdictional_complexity": "high"
+     }
+    },
+    "outcome_domains": {
+     "financial": 0.95,
+     "operational": 0.72,
+     "regulatory": 0.68
+    },
+    "outcome_cascades": [
+     [
+      [
+       "financial",
+       "operational"
+      ],
+      0.75
+     ],
+     [
+      [
+       "financial",
+       "regulatory"
+      ],
+      0.7
+     ]
+    ],
+    "outcome_composite": 0.88
+   },
+   {
+    "id": "covid_supply_chain_2020",
+    "event_date": "2020-03-11",
+    "evidence": {
+     "operational": {
+      "supply_chain_fragility": "high",
+      "process_reliability": "medium",
+      "staffing_adequacy": "medium"
+     },
+     "financial": {
+      "liquidity_risk": "medium",
+      "credit_exposure": "medium",
+      "market_volatility": "high"
+     },
+     "strategic": {
+      "market_position": "medium",
+      "competitive_pressure": "medium",
+      "innovation_pipeline": "low"
+     }
+    },
+    "outcome_domains": {
+     "operational": 0.92,
+     "financial": 0.78,
+     "strategic": 0.65
+    },
+    "outcome_cascades": [
+     [
+      [
+       "operational",
+       "financial"
+      ],
+      0.8
+     ]
+    ],
+    "outcome_composite": 0.85
+   },
+   {
+    "id": "solarwinds_breach_2020",
+    "event_date": "2020-12-13",
+    "evidence": {
+     "cyber": {
+      "vulnerability_exposure": "high",
+      "incident_frequency": "medium",
+      "control_maturity": "medium"
+     },
+     "operational": {
+      "process_reliability": "medium",
+      "supply_chain_fragility": "medium",
+      "staffing_adequacy": "medium"
+     },
+     "ai_specific": {
+      "vendor_concentration": "high",
+      "model_drift": "low",
+      "agent_decision_risk": "low"
+     }
+    },
+    "outcome_domains": {
+     "cyber": 0.93,
+     "operational": 0.8
+    },
+    "outcome_cascades": [
+     [
+      [
+       "cyber",
+       "operational"
+      ],
+      0.85
+     ]
+    ],
+    "outcome_composite": 0.87
+   },
+   {
+    "id": "ftx_collapse_2022",
+    "event_date": "2022-11-11",
+    "evidence": {
+     "financial": {
+      "liquidity_risk": "high",
+      "credit_exposure": "high",
+      "market_volatility": "medium"
+     },
+     "regulatory": {
+      "compliance_gaps": "high",
+      "enforcement_trends": "medium",
+      "jurisdictional_complexity": "high"
+     },
+     "operational": {
+      "process_reliability": "medium",
+      "supply_chain_fragility": "low",
+      "staffing_adequacy": "medium"
+     }
+    },
+    "outcome_domains": {
+     "financial": 0.96,
+     "regulatory": 0.82
+    },
+    "outcome_cascades": [
+     [
+      [
+       "financial",
+       "regulatory"
+      ],
+      0.78
+     ]
+    ],
+    "outcome_composite": 0.9
+   },
+   {
+    "id": "svb_liquidity_2023",
+    "event_date": "2023-03-10",
+    "evidence": {
+     "financial": {
+      "liquidity_risk": "high",
+      "credit_exposure": "medium",
+      "market_volatility": "high"
+     },
+     "regulatory": {
+      "compliance_gaps": "medium",
+      "enforcement_trends": "medium",
+      "jurisdictional_complexity": "medium"
+     }
+    },
+    "outcome_domains": {
+     "financial": 0.94,
+     "regulatory": 0.7
+    },
+    "outcome_cascades": [
+     [
+      [
+       "financial",
+       "regulatory"
+      ],
+      0.72
+     ]
+    ],
+    "outcome_composite": 0.86
+   }
+  ],
+  "rng_seed": 42,
+  "n_trials": 500,
+  "max_depth": 3,
+  "rng": "fresh numpy default_rng(42) per scenario"
+ },
+ "runs": [
+  {
+   "graph": "graph_7_edges",
+   "scenarios": [
+    {
+     "scenario_id": "2008_financial_crisis",
+     "domain_comparisons": [
+      {
+       "domain": "financial",
+       "predicted_mean": 0.5750000000000001,
+       "predicted_low": 0.2,
+       "predicted_high": 0.8,
+       "actual_severity": 0.95,
+       "flagged": true,
+       "ci_contains_actual": false
+      },
+      {
+       "domain": "operational",
+       "predicted_mean": 0.5149999999999999,
+       "predicted_low": 0.2,
+       "predicted_high": 0.8,
+       "actual_severity": 0.72,
+       "flagged": true,
+       "ci_contains_actual": true
+      },
+      {
+       "domain": "regulatory",
+       "predicted_mean": 0.5149999999999999,
+       "predicted_low": 0.2,
+       "predicted_high": 0.8,
+       "actual_severity": 0.68,
+       "flagged": true,
+       "ci_contains_actual": true
+      }
+     ],
+     "cascade_comparisons": [
+      {
+       "expected_path": [
+        "financial",
+        "operational"
+       ],
+       "flagged": false,
+       "status": null,
+       "probability_low": null,
+       "probability_high": null,
+       "actual_severity": 0.75,
+       "ci_contains_actual": false
+      },
+      {
+       "expected_path": [
+        "financial",
+        "regulatory"
+       ],
+       "flagged": true,
+       "status": "active",
+       "probability_low": 0.02179806327498858,
+       "probability_high": 0.2003449445353681,
+       "actual_severity": 0.7,
+       "ci_contains_actual": false
+      }
+     ],
+     "composite": {
+      "low": 0.10000000000000003,
+      "high": 0.9,
+      "mean": 0.5,
+      "actual": 0.88,
+      "flagged": true,
+      "contains": true
+     },
+     "overall_flagged": false,
+     "n_misses": 3
+    },
+    {
+     "scenario_id": "covid_supply_chain_2020",
+     "domain_comparisons": [
+      {
+       "domain": "operational",
+       "predicted_mean": 0.5149999999999999,
+       "predicted_low": 0.2,
+       "predicted_high": 0.8,
+       "actual_severity": 0.92,
+       "flagged": true,
+       "ci_contains_actual": false
+      },
+      {
+       "domain": "financial",
+       "predicted_mean": 0.5149999999999999,
+       "predicted_low": 0.2,
+       "predicted_high": 0.8,
+       "actual_severity": 0.78,
+       "flagged": true,
+       "ci_contains_actual": true
+      },
+      {
+       "domain": "strategic",
+       "predicted_mean": 0.44000000000000006,
+       "predicted_low": 0.2,
+       "predicted_high": 0.8,
+       "actual_severity": 0.65,
+       "flagged": false,
+       "ci_contains_actual": true
+      }
+     ],
+     "cascade_comparisons": [
+      {
+       "expected_path": [
+        "operational",
+        "financial"
+       ],
+       "flagged": true,
+       "status": "active",
+       "probability_low": 0.029618045800590638,
+       "probability_high": 0.22563421409802992,
+       "actual_severity": 0.8,
+       "ci_contains_actual": false
+      }
+     ],
+     "composite": {
+      "low": 0.12000000000000002,
+      "high": 0.8800000000000001,
+      "mean": 0.5000000000000001,
+      "actual": 0.85,
+      "flagged": true,
+      "contains": true
+     },
+     "overall_flagged": false,
+     "n_misses": 3
+    },
+    {
+     "scenario_id": "solarwinds_breach_2020",
+     "domain_comparisons": [
+      {
+       "domain": "cyber",
+       "predicted_mean": 0.5149999999999999,
+       "predicted_low": 0.2,
+       "predicted_high": 0.8,
+       "actual_severity": 0.93,
+       "flagged": true,
+       "ci_contains_actual": false
+      },
+      {
+       "domain": "operational",
+       "predicted_mean": 0.5149999999999999,
+       "predicted_low": 0.2,
+       "predicted_high": 0.8,
+       "actual_severity": 0.8,
+       "flagged": true,
+       "ci_contains_actual": true
+      }
+     ],
+     "cascade_comparisons": [
+      {
+       "expected_path": [
+        "cyber",
+        "operational"
+       ],
+       "flagged": true,
+       "status": "active",
+       "probability_low": 0.03581457186769095,
+       "probability_high": 0.27529583308251754,
+       "actual_severity": 0.85,
+       "ci_contains_actual": false
+      }
+     ],
+     "composite": {
+      "low": 0.10000000000000003,
+      "high": 0.9,
+      "mean": 0.5,
+      "actual": 0.87,
+      "flagged": true,
+      "contains": true
+     },
+     "overall_flagged": true,
+     "n_misses": 2
+    },
+    {
+     "scenario_id": "ftx_collapse_2022",
+     "domain_comparisons": [
+      {
+       "domain": "financial",
+       "predicted_mean": 0.5750000000000001,
+       "predicted_low": 0.2,
+       "predicted_high": 0.8,
+       "actual_severity": 0.96,
+       "flagged": true,
+       "ci_contains_actual": false
+      },
+      {
+       "domain": "regulatory",
+       "predicted_mean": 0.5750000000000001,
+       "predicted_low": 0.2,
+       "predicted_high": 0.8,
+       "actual_severity": 0.82,
+       "flagged": true,
+       "ci_contains_actual": false
+      }
+     ],
+     "cascade_comparisons": [
+      {
+       "expected_path": [
+        "financial",
+        "regulatory"
+       ],
+       "flagged": true,
+       "status": "active",
+       "probability_low": 0.02179806327498858,
+       "probability_high": 0.2003449445353681,
+       "actual_severity": 0.78,
+       "ci_contains_actual": false
+      }
+     ],
+     "composite": {
+      "low": 0.12000000000000002,
+      "high": 0.8800000000000001,
+      "mean": 0.5000000000000001,
+      "actual": 0.9,
+      "flagged": true,
+      "contains": false
+     },
+     "overall_flagged": true,
+     "n_misses": 4
+    },
+    {
+     "scenario_id": "svb_liquidity_2023",
+     "domain_comparisons": [
+      {
+       "domain": "financial",
+       "predicted_mean": 0.5750000000000001,
+       "predicted_low": 0.2,
+       "predicted_high": 0.8,
+       "actual_severity": 0.94,
+       "flagged": true,
+       "ci_contains_actual": false
+      },
+      {
+       "domain": "regulatory",
+       "predicted_mean": 0.5149999999999999,
+       "predicted_low": 0.2,
+       "predicted_high": 0.8,
+       "actual_severity": 0.7,
+       "flagged": true,
+       "ci_contains_actual": true
+      }
+     ],
+     "cascade_comparisons": [
+      {
+       "expected_path": [
+        "financial",
+        "regulatory"
+       ],
+       "flagged": true,
+       "status": "active",
+       "probability_low": 0.02179806327498858,
+       "probability_high": 0.2003449445353681,
+       "actual_severity": 0.72,
+       "ci_contains_actual": false
+      }
+     ],
+     "composite": {
+      "low": 0.10000000000000003,
+      "high": 0.9,
+      "mean": 0.5,
+      "actual": 0.86,
+      "flagged": true,
+      "contains": true
+     },
+     "overall_flagged": true,
+     "n_misses": 2
+    }
+   ],
+   "predictions": [
+    {
+     "scenario_id": "2008_financial_crisis",
+     "kind": "domain",
+     "path": [
+      "financial"
+     ],
+     "predicted_mean": 0.5750000000000001,
+     "predicted_low": 0.2,
+     "predicted_high": 0.8,
+     "actual_outcome": 0.95,
+     "flagged": true
+    },
+    {
+     "scenario_id": "2008_financial_crisis",
+     "kind": "domain",
+     "path": [
+      "operational"
+     ],
+     "predicted_mean": 0.5149999999999999,
+     "predicted_low": 0.2,
+     "predicted_high": 0.8,
+     "actual_outcome": 0.72,
+     "flagged": true
+    },
+    {
+     "scenario_id": "2008_financial_crisis",
+     "kind": "domain",
+     "path": [
+      "regulatory"
+     ],
+     "predicted_mean": 0.5149999999999999,
+     "predicted_low": 0.2,
+     "predicted_high": 0.8,
+     "actual_outcome": 0.68,
+     "flagged": true
+    },
+    {
+     "scenario_id": "2008_financial_crisis",
+     "kind": "cascade",
+     "path": [
+      "financial",
+      "operational"
+     ],
+     "predicted_mean": 0.0,
+     "predicted_low": 0.0,
+     "predicted_high": 0.0,
+     "actual_outcome": 0.75,
+     "flagged": false
+    },
+    {
+     "scenario_id": "2008_financial_crisis",
+     "kind": "cascade",
+     "path": [
+      "financial",
+      "regulatory"
+     ],
+     "predicted_mean": 0.11107150390517834,
+     "predicted_low": 0.02179806327498858,
+     "predicted_high": 0.2003449445353681,
+     "actual_outcome": 0.7,
+     "flagged": true
+    },
+    {
+     "scenario_id": "2008_financial_crisis",
+     "kind": "composite",
+     "path": [
+      "composite"
+     ],
+     "predicted_mean": 0.5,
+     "predicted_low": 0.10000000000000003,
+     "predicted_high": 0.9,
+     "actual_outcome": 0.88,
+     "flagged": true
+    },
+    {
+     "scenario_id": "covid_supply_chain_2020",
+     "kind": "domain",
+     "path": [
+      "operational"
+     ],
+     "predicted_mean": 0.5149999999999999,
+     "predicted_low": 0.2,
+     "predicted_high": 0.8,
+     "actual_outcome": 0.92,
+     "flagged": true
+    },
+    {
+     "scenario_id": "covid_supply_chain_2020",
+     "kind": "domain",
+     "path": [
+      "financial"
+     ],
+     "predicted_mean": 0.5149999999999999,
+     "predicted_low": 0.2,
+     "predicted_high": 0.8,
+     "actual_outcome": 0.78,
+     "flagged": true
+    },
+    {
+     "scenario_id": "covid_supply_chain_2020",
+     "kind": "domain",
+     "path": [
+      "strategic"
+     ],
+     "predicted_mean": 0.44000000000000006,
+     "predicted_low": 0.2,
+     "predicted_high": 0.8,
+     "actual_outcome": 0.65,
+     "flagged": false
+    },
+    {
+     "scenario_id": "covid_supply_chain_2020",
+     "kind": "cascade",
+     "path": [
+      "operational",
+      "financial"
+     ],
+     "predicted_mean": 0.12762612994931027,
+     "predicted_low": 0.029618045800590638,
+     "predicted_high": 0.22563421409802992,
+     "actual_outcome": 0.8,
+     "flagged": true
+    },
+    {
+     "scenario_id": "covid_supply_chain_2020",
+     "kind": "composite",
+     "path": [
+      "composite"
+     ],
+     "predicted_mean": 0.5000000000000001,
+     "predicted_low": 0.12000000000000002,
+     "predicted_high": 0.8800000000000001,
+     "actual_outcome": 0.85,
+     "flagged": true
+    },
+    {
+     "scenario_id": "solarwinds_breach_2020",
+     "kind": "domain",
+     "path": [
+      "cyber"
+     ],
+     "predicted_mean": 0.5149999999999999,
+     "predicted_low": 0.2,
+     "predicted_high": 0.8,
+     "actual_outcome": 0.93,
+     "flagged": true
+    },
+    {
+     "scenario_id": "solarwinds_breach_2020",
+     "kind": "domain",
+     "path": [
+      "operational"
+     ],
+     "predicted_mean": 0.5149999999999999,
+     "predicted_low": 0.2,
+     "predicted_high": 0.8,
+     "actual_outcome": 0.8,
+     "flagged": true
+    },
+    {
+     "scenario_id": "solarwinds_breach_2020",
+     "kind": "cascade",
+     "path": [
+      "cyber",
+      "operational"
+     ],
+     "predicted_mean": 0.15555520247510424,
+     "predicted_low": 0.03581457186769095,
+     "predicted_high": 0.27529583308251754,
+     "actual_outcome": 0.85,
+     "flagged": true
+    },
+    {
+     "scenario_id": "solarwinds_breach_2020",
+     "kind": "composite",
+     "path": [
+      "composite"
+     ],
+     "predicted_mean": 0.5,
+     "predicted_low": 0.10000000000000003,
+     "predicted_high": 0.9,
+     "actual_outcome": 0.87,
+     "flagged": true
+    },
+    {
+     "scenario_id": "ftx_collapse_2022",
+     "kind": "domain",
+     "path": [
+      "financial"
+     ],
+     "predicted_mean": 0.5750000000000001,
+     "predicted_low": 0.2,
+     "predicted_high": 0.8,
+     "actual_outcome": 0.96,
+     "flagged": true
+    },
+    {
+     "scenario_id": "ftx_collapse_2022",
+     "kind": "domain",
+     "path": [
+      "regulatory"
+     ],
+     "predicted_mean": 0.5750000000000001,
+     "predicted_low": 0.2,
+     "predicted_high": 0.8,
+     "actual_outcome": 0.82,
+     "flagged": true
+    },
+    {
+     "scenario_id": "ftx_collapse_2022",
+     "kind": "cascade",
+     "path": [
+      "financial",
+      "regulatory"
+     ],
+     "predicted_mean": 0.11107150390517834,
+     "predicted_low": 0.02179806327498858,
+     "predicted_high": 0.2003449445353681,
+     "actual_outcome": 0.78,
+     "flagged": true
+    },
+    {
+     "scenario_id": "ftx_collapse_2022",
+     "kind": "composite",
+     "path": [
+      "composite"
+     ],
+     "predicted_mean": 0.5000000000000001,
+     "predicted_low": 0.12000000000000002,
+     "predicted_high": 0.8800000000000001,
+     "actual_outcome": 0.9,
+     "flagged": true
+    },
+    {
+     "scenario_id": "svb_liquidity_2023",
+     "kind": "domain",
+     "path": [
+      "financial"
+     ],
+     "predicted_mean": 0.5750000000000001,
+     "predicted_low": 0.2,
+     "predicted_high": 0.8,
+     "actual_outcome": 0.94,
+     "flagged": true
+    },
+    {
+     "scenario_id": "svb_liquidity_2023",
+     "kind": "domain",
+     "path": [
+      "regulatory"
+     ],
+     "predicted_mean": 0.5149999999999999,
+     "predicted_low": 0.2,
+     "predicted_high": 0.8,
+     "actual_outcome": 0.7,
+     "flagged": true
+    },
+    {
+     "scenario_id": "svb_liquidity_2023",
+     "kind": "cascade",
+     "path": [
+      "financial",
+      "regulatory"
+     ],
+     "predicted_mean": 0.11107150390517834,
+     "predicted_low": 0.02179806327498858,
+     "predicted_high": 0.2003449445353681,
+     "actual_outcome": 0.72,
+     "flagged": true
+    },
+    {
+     "scenario_id": "svb_liquidity_2023",
+     "kind": "composite",
+     "path": [
+      "composite"
+     ],
+     "predicted_mean": 0.5,
+     "predicted_low": 0.10000000000000003,
+     "predicted_high": 0.9,
+     "actual_outcome": 0.86,
+     "flagged": true
+    }
+   ],
+   "summary": {
+    "mse": 0.1944657051170793,
+    "reliability": [
+     {
+      "bucket_low": 0.0,
+      "bucket_high": 0.1,
+      "mean_predicted": 0.0,
+      "mean_observed": 0.75,
+      "count": 1.0
+     },
+     {
+      "bucket_low": 0.1,
+      "bucket_high": 0.2,
+      "mean_predicted": 0.12327916882798991,
+      "mean_observed": 0.7699999999999999,
+      "count": 5.0
+     },
+     {
+      "bucket_low": 0.4,
+      "bucket_high": 0.5,
+      "mean_predicted": 0.44000000000000006,
+      "mean_observed": 0.65,
+      "count": 1.0
+     },
+     {
+      "bucket_low": 0.5,
+      "bucket_high": 0.6,
+      "mean_predicted": 0.5253124999999998,
+      "mean_observed": 0.8474999999999999,
+      "count": 16.0
+     }
+    ],
+    "flag_recall": 0.9130434782608695,
+    "bucket_abs_error": 0.4822270827930025,
+    "n_predictions": 23,
+    "flagged_hits": 21,
+    "flagged_total": 23,
+    "coverage": 0.43478260869565216,
+    "covered": 10,
+    "coverage_total": 23
+   }
+  },
+  {
+   "graph": "graph_8_edges",
+   "scenarios": [
+    {
+     "scenario_id": "2008_financial_crisis",
+     "domain_comparisons": [
+      {
+       "domain": "financial",
+       "predicted_mean": 0.5750000000000001,
+       "predicted_low": 0.2,
+       "predicted_high": 0.8,
+       "actual_severity": 0.95,
+       "flagged": true,
+       "ci_contains_actual": false
+      },
+      {
+       "domain": "operational",
+       "predicted_mean": 0.5149999999999999,
+       "predicted_low": 0.2,
+       "predicted_high": 0.8,
+       "actual_severity": 0.72,
+       "flagged": true,
+       "ci_contains_actual": true
+      },
+      {
+       "domain": "regulatory",
+       "predicted_mean": 0.5149999999999999,
+       "predicted_low": 0.2,
+       "predicted_high": 0.8,
+       "actual_severity": 0.68,
+       "flagged": true,
+       "ci_contains_actual": true
+      }
+     ],
+     "cascade_comparisons": [
+      {
+       "expected_path": [
+        "financial",
+        "operational"
+       ],
+       "flagged": true,
+       "status": "active",
+       "probability_low": 0.031744779872975824,
+       "probability_high": 0.26055996093206923,
+       "actual_severity": 0.75,
+       "ci_contains_actual": false
+      },
+      {
+       "expected_path": [
+        "financial",
+        "regulatory"
+       ],
+       "flagged": true,
+       "status": "active",
+       "probability_low": 0.02067750658956493,
+       "probability_high": 0.19737366456376132,
+       "actual_severity": 0.7,
+       "ci_contains_actual": false
+      }
+     ],
+     "composite": {
+      "low": 0.10000000000000003,
+      "high": 0.9,
+      "mean": 0.5,
+      "actual": 0.88,
+      "flagged": true,
+      "contains": true
+     },
+     "overall_flagged": true,
+     "n_misses": 3
+    },
+    {
+     "scenario_id": "covid_supply_chain_2020",
+     "domain_comparisons": [
+      {
+       "domain": "operational",
+       "predicted_mean": 0.5149999999999999,
+       "predicted_low": 0.2,
+       "predicted_high": 0.8,
+       "actual_severity": 0.92,
+       "flagged": true,
+       "ci_contains_actual": false
+      },
+      {
+       "domain": "financial",
+       "predicted_mean": 0.5149999999999999,
+       "predicted_low": 0.2,
+       "predicted_high": 0.8,
+       "actual_severity": 0.78,
+       "flagged": true,
+       "ci_contains_actual": true
+      },
+      {
+       "domain": "strategic",
+       "predicted_mean": 0.44000000000000006,
+       "predicted_low": 0.2,
+       "predicted_high": 0.8,
+       "actual_severity": 0.65,
+       "flagged": false,
+       "ci_contains_actual": true
+      }
+     ],
+     "cascade_comparisons": [
+      {
+       "expected_path": [
+        "operational",
+        "financial"
+       ],
+       "flagged": true,
+       "status": "active",
+       "probability_low": 0.02554471115191744,
+       "probability_high": 0.22581813810542062,
+       "actual_severity": 0.8,
+       "ci_contains_actual": false
+      }
+     ],
+     "composite": {
+      "low": 0.11999999999999997,
+      "high": 0.8799999999999999,
+      "mean": 0.49999999999999994,
+      "actual": 0.85,
+      "flagged": true,
+      "contains": true
+     },
+     "overall_flagged": false,
+     "n_misses": 3
+    },
+    {
+     "scenario_id": "solarwinds_breach_2020",
+     "domain_comparisons": [
+      {
+       "domain": "cyber",
+       "predicted_mean": 0.5149999999999999,
+       "predicted_low": 0.2,
+       "predicted_high": 0.8,
+       "actual_severity": 0.93,
+       "flagged": true,
+       "ci_contains_actual": false
+      },
+      {
+       "domain": "operational",
+       "predicted_mean": 0.5149999999999999,
+       "predicted_low": 0.2,
+       "predicted_high": 0.8,
+       "actual_severity": 0.8,
+       "flagged": true,
+       "ci_contains_actual": true
+      }
+     ],
+     "cascade_comparisons": [
+      {
+       "expected_path": [
+        "cyber",
+        "operational"
+       ],
+       "flagged": true,
+       "status": "active",
+       "probability_low": 0.03173192229123917,
+       "probability_high": 0.2741970822552489,
+       "actual_severity": 0.85,
+       "ci_contains_actual": false
+      }
+     ],
+     "composite": {
+      "low": 0.10000000000000003,
+      "high": 0.9,
+      "mean": 0.5,
+      "actual": 0.87,
+      "flagged": true,
+      "contains": true
+     },
+     "overall_flagged": true,
+     "n_misses": 2
+    },
+    {
+     "scenario_id": "ftx_collapse_2022",
+     "domain_comparisons": [
+      {
+       "domain": "financial",
+       "predicted_mean": 0.5750000000000001,
+       "predicted_low": 0.2,
+       "predicted_high": 0.8,
+       "actual_severity": 0.96,
+       "flagged": true,
+       "ci_contains_actual": false
+      },
+      {
+       "domain": "regulatory",
+       "predicted_mean": 0.5750000000000001,
+       "predicted_low": 0.2,
+       "predicted_high": 0.8,
+       "actual_severity": 0.82,
+       "flagged": true,
+       "ci_contains_actual": false
+      }
+     ],
+     "cascade_comparisons": [
+      {
+       "expected_path": [
+        "financial",
+        "regulatory"
+       ],
+       "flagged": true,
+       "status": "active",
+       "probability_low": 0.02067750658956493,
+       "probability_high": 0.19737366456376132,
+       "actual_severity": 0.78,
+       "ci_contains_actual": false
+      }
+     ],
+     "composite": {
+      "low": 0.12,
+      "high": 0.8800000000000001,
+      "mean": 0.5,
+      "actual": 0.9,
+      "flagged": true,
+      "contains": false
+     },
+     "overall_flagged": true,
+     "n_misses": 4
+    },
+    {
+     "scenario_id": "svb_liquidity_2023",
+     "domain_comparisons": [
+      {
+       "domain": "financial",
+       "predicted_mean": 0.5750000000000001,
+       "predicted_low": 0.2,
+       "predicted_high": 0.8,
+       "actual_severity": 0.94,
+       "flagged": true,
+       "ci_contains_actual": false
+      },
+      {
+       "domain": "regulatory",
+       "predicted_mean": 0.5149999999999999,
+       "predicted_low": 0.2,
+       "predicted_high": 0.8,
+       "actual_severity": 0.7,
+       "flagged": true,
+       "ci_contains_actual": true
+      }
+     ],
+     "cascade_comparisons": [
+      {
+       "expected_path": [
+        "financial",
+        "regulatory"
+       ],
+       "flagged": true,
+       "status": "active",
+       "probability_low": 0.02067750658956493,
+       "probability_high": 0.19737366456376132,
+       "actual_severity": 0.72,
+       "ci_contains_actual": false
+      }
+     ],
+     "composite": {
+      "low": 0.10000000000000003,
+      "high": 0.9,
+      "mean": 0.5,
+      "actual": 0.86,
+      "flagged": true,
+      "contains": true
+     },
+     "overall_flagged": true,
+     "n_misses": 2
+    }
+   ],
+   "predictions": [
+    {
+     "scenario_id": "2008_financial_crisis",
+     "kind": "domain",
+     "path": [
+      "financial"
+     ],
+     "predicted_mean": 0.5750000000000001,
+     "predicted_low": 0.2,
+     "predicted_high": 0.8,
+     "actual_outcome": 0.95,
+     "flagged": true
+    },
+    {
+     "scenario_id": "2008_financial_crisis",
+     "kind": "domain",
+     "path": [
+      "operational"
+     ],
+     "predicted_mean": 0.5149999999999999,
+     "predicted_low": 0.2,
+     "predicted_high": 0.8,
+     "actual_outcome": 0.72,
+     "flagged": true
+    },
+    {
+     "scenario_id": "2008_financial_crisis",
+     "kind": "domain",
+     "path": [
+      "regulatory"
+     ],
+     "predicted_mean": 0.5149999999999999,
+     "predicted_low": 0.2,
+     "predicted_high": 0.8,
+     "actual_outcome": 0.68,
+     "flagged": true
+    },
+    {
+     "scenario_id": "2008_financial_crisis",
+     "kind": "cascade",
+     "path": [
+      "financial",
+      "operational"
+     ],
+     "predicted_mean": 0.14615237040252252,
+     "predicted_low": 0.031744779872975824,
+     "predicted_high": 0.26055996093206923,
+     "actual_outcome": 0.75,
+     "flagged": true
+    },
+    {
+     "scenario_id": "2008_financial_crisis",
+     "kind": "cascade",
+     "path": [
+      "financial",
+      "regulatory"
+     ],
+     "predicted_mean": 0.10902558557666313,
+     "predicted_low": 0.02067750658956493,
+     "predicted_high": 0.19737366456376132,
+     "actual_outcome": 0.7,
+     "flagged": true
+    },
+    {
+     "scenario_id": "2008_financial_crisis",
+     "kind": "composite",
+     "path": [
+      "composite"
+     ],
+     "predicted_mean": 0.5,
+     "predicted_low": 0.10000000000000003,
+     "predicted_high": 0.9,
+     "actual_outcome": 0.88,
+     "flagged": true
+    },
+    {
+     "scenario_id": "covid_supply_chain_2020",
+     "kind": "domain",
+     "path": [
+      "operational"
+     ],
+     "predicted_mean": 0.5149999999999999,
+     "predicted_low": 0.2,
+     "predicted_high": 0.8,
+     "actual_outcome": 0.92,
+     "flagged": true
+    },
+    {
+     "scenario_id": "covid_supply_chain_2020",
+     "kind": "domain",
+     "path": [
+      "financial"
+     ],
+     "predicted_mean": 0.5149999999999999,
+     "predicted_low": 0.2,
+     "predicted_high": 0.8,
+     "actual_outcome": 0.78,
+     "flagged": true
+    },
+    {
+     "scenario_id": "covid_supply_chain_2020",
+     "kind": "domain",
+     "path": [
+      "strategic"
+     ],
+     "predicted_mean": 0.44000000000000006,
+     "predicted_low": 0.2,
+     "predicted_high": 0.8,
+     "actual_outcome": 0.65,
+     "flagged": false
+    },
+    {
+     "scenario_id": "covid_supply_chain_2020",
+     "kind": "cascade",
+     "path": [
+      "operational",
+      "financial"
+     ],
+     "predicted_mean": 0.12568142462866902,
+     "predicted_low": 0.02554471115191744,
+     "predicted_high": 0.22581813810542062,
+     "actual_outcome": 0.8,
+     "flagged": true
+    },
+    {
+     "scenario_id": "covid_supply_chain_2020",
+     "kind": "composite",
+     "path": [
+      "composite"
+     ],
+     "predicted_mean": 0.49999999999999994,
+     "predicted_low": 0.11999999999999997,
+     "predicted_high": 0.8799999999999999,
+     "actual_outcome": 0.85,
+     "flagged": true
+    },
+    {
+     "scenario_id": "solarwinds_breach_2020",
+     "kind": "domain",
+     "path": [
+      "cyber"
+     ],
+     "predicted_mean": 0.5149999999999999,
+     "predicted_low": 0.2,
+     "predicted_high": 0.8,
+     "actual_outcome": 0.93,
+     "flagged": true
+    },
+    {
+     "scenario_id": "solarwinds_breach_2020",
+     "kind": "domain",
+     "path": [
+      "operational"
+     ],
+     "predicted_mean": 0.5149999999999999,
+     "predicted_low": 0.2,
+     "predicted_high": 0.8,
+     "actual_outcome": 0.8,
+     "flagged": true
+    },
+    {
+     "scenario_id": "solarwinds_breach_2020",
+     "kind": "cascade",
+     "path": [
+      "cyber",
+      "operational"
+     ],
+     "predicted_mean": 0.15296450227324404,
+     "predicted_low": 0.03173192229123917,
+     "predicted_high": 0.2741970822552489,
+     "actual_outcome": 0.85,
+     "flagged": true
+    },
+    {
+     "scenario_id": "solarwinds_breach_2020",
+     "kind": "composite",
+     "path": [
+      "composite"
+     ],
+     "predicted_mean": 0.5,
+     "predicted_low": 0.10000000000000003,
+     "predicted_high": 0.9,
+     "actual_outcome": 0.87,
+     "flagged": true
+    },
+    {
+     "scenario_id": "ftx_collapse_2022",
+     "kind": "domain",
+     "path": [
+      "financial"
+     ],
+     "predicted_mean": 0.5750000000000001,
+     "predicted_low": 0.2,
+     "predicted_high": 0.8,
+     "actual_outcome": 0.96,
+     "flagged": true
+    },
+    {
+     "scenario_id": "ftx_collapse_2022",
+     "kind": "domain",
+     "path": [
+      "regulatory"
+     ],
+     "predicted_mean": 0.5750000000000001,
+     "predicted_low": 0.2,
+     "predicted_high": 0.8,
+     "actual_outcome": 0.82,
+     "flagged": true
+    },
+    {
+     "scenario_id": "ftx_collapse_2022",
+     "kind": "cascade",
+     "path": [
+      "financial",
+      "regulatory"
+     ],
+     "predicted_mean": 0.10902558557666313,
+     "predicted_low": 0.02067750658956493,
+     "predicted_high": 0.19737366456376132,
+     "actual_outcome": 0.78,
+     "flagged": true
+    },
+    {
+     "scenario_id": "ftx_collapse_2022",
+     "kind": "composite",
+     "path": [
+      "composite"
+     ],
+     "predicted_mean": 0.5,
+     "predicted_low": 0.12,
+     "predicted_high": 0.8800000000000001,
+     "actual_outcome": 0.9,
+     "flagged": true
+    },
+    {
+     "scenario_id": "svb_liquidity_2023",
+     "kind": "domain",
+     "path": [
+      "financial"
+     ],
+     "predicted_mean": 0.5750000000000001,
+     "predicted_low": 0.2,
+     "predicted_high": 0.8,
+     "actual_outcome": 0.94,
+     "flagged": true
+    },
+    {
+     "scenario_id": "svb_liquidity_2023",
+     "kind": "domain",
+     "path": [
+      "regulatory"
+     ],
+     "predicted_mean": 0.5149999999999999,
+     "predicted_low": 0.2,
+     "predicted_high": 0.8,
+     "actual_outcome": 0.7,
+     "flagged": true
+    },
+    {
+     "scenario_id": "svb_liquidity_2023",
+     "kind": "cascade",
+     "path": [
+      "financial",
+      "regulatory"
+     ],
+     "predicted_mean": 0.10902558557666313,
+     "predicted_low": 0.02067750658956493,
+     "predicted_high": 0.19737366456376132,
+     "actual_outcome": 0.72,
+     "flagged": true
+    },
+    {
+     "scenario_id": "svb_liquidity_2023",
+     "kind": "composite",
+     "path": [
+      "composite"
+     ],
+     "predicted_mean": 0.5,
+     "predicted_low": 0.10000000000000003,
+     "predicted_high": 0.9,
+     "actual_outcome": 0.86,
+     "flagged": true
+    }
+   ],
+   "summary": {
+    "mse": 0.18646600627592108,
+    "reliability": [
+     {
+      "bucket_low": 0.1,
+      "bucket_high": 0.2,
+      "mean_predicted": 0.12531250900573745,
+      "mean_observed": 0.7666666666666666,
+      "count": 6.0
+     },
+     {
+      "bucket_low": 0.4,
+      "bucket_high": 0.5,
+      "mean_predicted": 0.47,
+      "mean_observed": 0.75,
+      "count": 2.0
+     },
+     {
+      "bucket_low": 0.5,
+      "bucket_high": 0.6,
+      "mean_predicted": 0.5269999999999999,
+      "mean_observed": 0.8473333333333333,
+      "count": 15.0
+     }
+    ],
+    "flag_recall": 0.9565217391304348,
+    "bucket_abs_error": 0.41389583033142086,
+    "n_predictions": 23,
+    "flagged_hits": 22,
+    "flagged_total": 23,
+    "coverage": 0.43478260869565216,
+    "covered": 10,
+    "coverage_total": 23
+   }
+  }
+ ]
+}

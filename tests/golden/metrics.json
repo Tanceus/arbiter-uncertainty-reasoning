@@ -1,0 +1,372 @@
+{
+ "description": "Metric functions on fixed prediction vectors",
+ "source_commit": "4af97ada89cdbd4d503b774e05ff8e4dfcc4daaa",
+ "generated_on": "2026-11-26",
+ "origin": "Outputs of the original database-backed implementation at source_commit, run unchanged with the inputs below. The generating script depends on that implementation and is kept outside this repository.",
+ "environment": {
+  "python": "3.13.0",
+  "numpy": "2.3.5",
+  "pgmpy": "1.1.2"
+ },
+ "input": {
+  "predictions": [
+   {
+    "scenario_id": "s1",
+    "kind": "domain",
+    "label": "a",
+    "predicted_mean": 0.575,
+    "predicted_low": 0.2,
+    "predicted_high": 0.8,
+    "actual_outcome": 0.95,
+    "flagged": true
+   },
+   {
+    "scenario_id": "s1",
+    "kind": "domain",
+    "label": "b",
+    "predicted_mean": 0.515,
+    "predicted_low": 0.2,
+    "predicted_high": 0.8,
+    "actual_outcome": 0.8,
+    "flagged": true
+   },
+   {
+    "scenario_id": "s1",
+    "kind": "domain",
+    "label": "c",
+    "predicted_mean": 0.44,
+    "predicted_low": 0.2,
+    "predicted_high": 0.8,
+    "actual_outcome": 0.6,
+    "flagged": false
+   },
+   {
+    "scenario_id": "s1",
+    "kind": "cascade",
+    "label": "a>b",
+    "predicted_mean": 0.0,
+    "predicted_low": 0.0,
+    "predicted_high": 0.0,
+    "actual_outcome": 0.75,
+    "flagged": false
+   },
+   {
+    "scenario_id": "s1",
+    "kind": "composite",
+    "label": "composite",
+    "predicted_mean": 0.5,
+    "predicted_low": 0.1,
+    "predicted_high": 0.9,
+    "actual_outcome": 0.9,
+    "flagged": true
+   },
+   {
+    "scenario_id": "s2",
+    "kind": "domain",
+    "label": "a",
+    "predicted_mean": 1.0,
+    "predicted_low": 0.9,
+    "predicted_high": 1.0,
+    "actual_outcome": 0.2,
+    "flagged": true
+   },
+   {
+    "scenario_id": "s2",
+    "kind": "domain",
+    "label": "b",
+    "predicted_mean": 0.0,
+    "predicted_low": 0.0,
+    "predicted_high": 0.1,
+    "actual_outcome": 0.0,
+    "flagged": false
+   },
+   {
+    "scenario_id": "s2",
+    "kind": "cascade",
+    "label": "b>a",
+    "predicted_mean": 0.1462,
+    "predicted_low": 0.0317,
+    "predicted_high": 0.2606,
+    "actual_outcome": 0.59999,
+    "flagged": true
+   },
+   {
+    "scenario_id": "s2",
+    "kind": "composite",
+    "label": "composite",
+    "predicted_mean": 0.35,
+    "predicted_low": 0.2,
+    "predicted_high": 0.5,
+    "actual_outcome": 0.2,
+    "flagged": false
+   },
+   {
+    "scenario_id": "s3",
+    "kind": "domain",
+    "label": "a",
+    "predicted_mean": 0.099999,
+    "predicted_low": 0.05,
+    "predicted_high": 0.15,
+    "actual_outcome": 0.12,
+    "flagged": false
+   },
+   {
+    "scenario_id": "s3",
+    "kind": "domain",
+    "label": "b",
+    "predicted_mean": 0.7,
+    "predicted_low": 0.6,
+    "predicted_high": 0.8,
+    "actual_outcome": 0.61,
+    "flagged": true
+   }
+  ],
+  "subsets": {
+   "all": "all 11",
+   "first_five": "rows 0-4",
+   "empty": "none"
+  }
+ },
+ "results": {
+  "all": {
+   "mse": 0.16789776400918185,
+   "reliability": [
+    {
+     "bucket_low": 0.0,
+     "bucket_high": 0.1,
+     "mean_predicted": 0.033333,
+     "mean_observed": 0.29,
+     "count": 3.0
+    },
+    {
+     "bucket_low": 0.1,
+     "bucket_high": 0.2,
+     "mean_predicted": 0.1462,
+     "mean_observed": 0.59999,
+     "count": 1.0
+    },
+    {
+     "bucket_low": 0.3,
+     "bucket_high": 0.4,
+     "mean_predicted": 0.35,
+     "mean_observed": 0.2,
+     "count": 1.0
+    },
+    {
+     "bucket_low": 0.4,
+     "bucket_high": 0.5,
+     "mean_predicted": 0.44,
+     "mean_observed": 0.6,
+     "count": 1.0
+    },
+    {
+     "bucket_low": 0.5,
+     "bucket_high": 0.6,
+     "mean_predicted": 0.5299999999999999,
+     "mean_observed": 0.8833333333333333,
+     "count": 3.0
+    },
+    {
+     "bucket_low": 0.7,
+     "bucket_high": 0.8,
+     "mean_predicted": 0.7,
+     "mean_observed": 0.61,
+     "count": 1.0
+    },
+    {
+     "bucket_low": 0.9,
+     "bucket_high": 1.0,
+     "mean_predicted": 1.0,
+     "mean_observed": 0.2,
+     "count": 1.0
+    }
+   ],
+   "bucket_abs_error": 0.3233986190476191,
+   "flag_rate_at_0.60": [
+    0.6666666666666666,
+    4,
+    6
+   ],
+   "flag_rate_at_0.70": [
+    0.75,
+    3,
+    4
+   ],
+   "containment": [
+    0.6363636363636364,
+    7,
+    11
+   ],
+   "summary": {
+    "mse": 0.16789776400918185,
+    "reliability": [
+     {
+      "bucket_low": 0.0,
+      "bucket_high": 0.1,
+      "mean_predicted": 0.033333,
+      "mean_observed": 0.29,
+      "count": 3.0
+     },
+     {
+      "bucket_low": 0.1,
+      "bucket_high": 0.2,
+      "mean_predicted": 0.1462,
+      "mean_observed": 0.59999,
+      "count": 1.0
+     },
+     {
+      "bucket_low": 0.3,
+      "bucket_high": 0.4,
+      "mean_predicted": 0.35,
+      "mean_observed": 0.2,
+      "count": 1.0
+     },
+     {
+      "bucket_low": 0.4,
+      "bucket_high": 0.5,
+      "mean_predicted": 0.44,
+      "mean_observed": 0.6,
+      "count": 1.0
+     },
+     {
+      "bucket_low": 0.5,
+      "bucket_high": 0.6,
+      "mean_predicted": 0.5299999999999999,
+      "mean_observed": 0.8833333333333333,
+      "count": 3.0
+     },
+     {
+      "bucket_low": 0.7,
+      "bucket_high": 0.8,
+      "mean_predicted": 0.7,
+      "mean_observed": 0.61,
+      "count": 1.0
+     },
+     {
+      "bucket_low": 0.9,
+      "bucket_high": 1.0,
+      "mean_predicted": 1.0,
+      "mean_observed": 0.2,
+      "count": 1.0
+     }
+    ],
+    "flag_recall": 0.6666666666666666,
+    "bucket_abs_error": 0.3233986190476191,
+    "n_predictions": 11,
+    "flagged_hits": 4,
+    "flagged_total": 6,
+    "coverage": 0.6363636363636364,
+    "covered": 7,
+    "coverage_total": 11
+   }
+  },
+  "first_five": {
+   "mse": 0.19399000000000002,
+   "reliability": [
+    {
+     "bucket_low": 0.0,
+     "bucket_high": 0.1,
+     "mean_predicted": 0.0,
+     "mean_observed": 0.75,
+     "count": 1.0
+    },
+    {
+     "bucket_low": 0.4,
+     "bucket_high": 0.5,
+     "mean_predicted": 0.44,
+     "mean_observed": 0.6,
+     "count": 1.0
+    },
+    {
+     "bucket_low": 0.5,
+     "bucket_high": 0.6,
+     "mean_predicted": 0.5299999999999999,
+     "mean_observed": 0.8833333333333333,
+     "count": 3.0
+    }
+   ],
+   "bucket_abs_error": 0.42111111111111116,
+   "flag_rate_at_0.60": [
+    0.6,
+    3,
+    5
+   ],
+   "flag_rate_at_0.70": [
+    0.75,
+    3,
+    4
+   ],
+   "containment": [
+    0.6,
+    3,
+    5
+   ],
+   "summary": {
+    "mse": 0.19399000000000002,
+    "reliability": [
+     {
+      "bucket_low": 0.0,
+      "bucket_high": 0.1,
+      "mean_predicted": 0.0,
+      "mean_observed": 0.75,
+      "count": 1.0
+     },
+     {
+      "bucket_low": 0.4,
+      "bucket_high": 0.5,
+      "mean_predicted": 0.44,
+      "mean_observed": 0.6,
+      "count": 1.0
+     },
+     {
+      "bucket_low": 0.5,
+      "bucket_high": 0.6,
+      "mean_predicted": 0.5299999999999999,
+      "mean_observed": 0.8833333333333333,
+      "count": 3.0
+     }
+    ],
+    "flag_recall": 0.6,
+    "bucket_abs_error": 0.42111111111111116,
+    "n_predictions": 5,
+    "flagged_hits": 3,
+    "flagged_total": 5,
+    "coverage": 0.6,
+    "covered": 3,
+    "coverage_total": 5
+   }
+  },
+  "empty": {
+   "mse": 0.0,
+   "reliability": [],
+   "bucket_abs_error": 0.0,
+   "flag_rate_at_0.60": [
+    1.0,
+    0,
+    0
+   ],
+   "flag_rate_at_0.70": [
+    1.0,
+    0,
+    0
+   ],
+   "containment": [
+    1.0,
+    0,
+    0
+   ],
+   "summary": {
+    "mse": 0.0,
+    "reliability": [],
+    "flag_recall": 1.0,
+    "bucket_abs_error": 0.0,
+    "n_predictions": 0,
+    "flagged_hits": 0,
+    "flagged_total": 0,
+    "coverage": 1.0,
+    "covered": 0,
+    "coverage_total": 0
+   }
+  }
+ }
+}
