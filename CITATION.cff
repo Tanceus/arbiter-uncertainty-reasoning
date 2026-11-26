@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "Uncertainty-Aware Probabilistic Reasoning with Interval-Coverage Evaluation"
+authors:
+  - family-names: Nalawade
+    given-names: Tanishq
+repository-code: "https://github.com/<USERNAME>/arbiter-uncertainty-reasoning"
+license: Apache-2.0
+abstract: >-
+  Code and evaluation release: per-domain Bayesian networks, Monte Carlo cascade simulation
+  over a hand-specified causal graph, and a backtest that measures the coverage of the model's
+  predictive intervals against historical outcomes.
+# TODO: date-released (YYYY-MM-DD), to be set by the author at release.
