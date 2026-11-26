@@ -1,0 +1,261 @@
+{
+  "command": "uv run python experiments/run_backtest.py",
+  "domains": [
+    "financial",
+    "cyber",
+    "operational",
+    "regulatory",
+    "strategic",
+    "ai_specific"
+  ],
+  "states": [
+    "low",
+    "medium",
+    "high"
+  ],
+  "state_values": {
+    "low": 0.2,
+    "medium": 0.5,
+    "high": 0.8
+  },
+  "confidence_level": 0.9,
+  "interval_fallback_half_widths": {
+    "edge": 0.1,
+    "degenerate": 0.15
+  },
+  "topologies": {
+    "financial": {
+      "factors": [
+        "liquidity_risk",
+        "credit_exposure",
+        "market_volatility"
+      ],
+      "intermediate": "financial_stress",
+      "risk_node": "financial_risk"
+    },
+    "cyber": {
+      "factors": [
+        "vulnerability_exposure",
+        "incident_frequency",
+        "control_maturity"
+      ],
+      "intermediate": "cyber_threat_level",
+      "risk_node": "cyber_risk"
+    },
+    "operational": {
+      "factors": [
+        "process_reliability",
+        "supply_chain_fragility",
+        "staffing_adequacy"
+      ],
+      "intermediate": "operational_disruption",
+      "risk_node": "operational_risk"
+    },
+    "regulatory": {
+      "factors": [
+        "compliance_gaps",
+        "enforcement_trends",
+        "jurisdictional_complexity"
+      ],
+      "intermediate": "regulatory_pressure",
+      "risk_node": "regulatory_risk"
+    },
+    "strategic": {
+      "factors": [
+        "market_position",
+        "competitive_pressure",
+        "innovation_pipeline"
+      ],
+      "intermediate": "strategic_exposure",
+      "risk_node": "strategic_risk"
+    },
+    "ai_specific": {
+      "factors": [
+        "model_drift",
+        "agent_decision_risk",
+        "training_data_poisoning",
+        "vendor_concentration",
+        "eu_ai_act_exposure",
+        "ai_liability"
+      ],
+      "intermediate": "ai_governance_gap",
+      "risk_node": "ai_specific_risk"
+    }
+  },
+  "factor_prior": "uniform over the three states",
+  "combine_cpd": {
+    "mean_factor_index_cutoffs": [
+      0.67,
+      1.34
+    ],
+    "column_low": [
+      0.55,
+      0.3,
+      0.15
+    ],
+    "column_medium": [
+      0.2,
+      0.5,
+      0.3
+    ],
+    "column_high": [
+      0.1,
+      0.3,
+      0.6
+    ]
+  },
+  "intermediate_to_risk_cpd_rows": [
+    [
+      0.6,
+      0.25,
+      0.1
+    ],
+    [
+      0.3,
+      0.5,
+      0.3
+    ],
+    [
+      0.1,
+      0.25,
+      0.6
+    ]
+  ],
+  "graphs": {
+    "pre_revision": [
+      {
+        "from": "cyber",
+        "to": "operational",
+        "p_low": 0.35,
+        "p_high": 0.65
+      },
+      {
+        "from": "operational",
+        "to": "financial",
+        "p_low": 0.25,
+        "p_high": 0.55
+      },
+      {
+        "from": "financial",
+        "to": "regulatory",
+        "p_low": 0.2,
+        "p_high": 0.45
+      },
+      {
+        "from": "ai_specific",
+        "to": "cyber",
+        "p_low": 0.3,
+        "p_high": 0.6
+      },
+      {
+        "from": "ai_specific",
+        "to": "operational",
+        "p_low": 0.25,
+        "p_high": 0.5
+      },
+      {
+        "from": "cyber",
+        "to": "financial",
+        "p_low": 0.15,
+        "p_high": 0.4
+      },
+      {
+        "from": "strategic",
+        "to": "financial",
+        "p_low": 0.2,
+        "p_high": 0.45
+      }
+    ],
+    "revised_post_hoc": [
+      {
+        "from": "cyber",
+        "to": "operational",
+        "p_low": 0.35,
+        "p_high": 0.65
+      },
+      {
+        "from": "operational",
+        "to": "financial",
+        "p_low": 0.25,
+        "p_high": 0.55
+      },
+      {
+        "from": "financial",
+        "to": "regulatory",
+        "p_low": 0.2,
+        "p_high": 0.45
+      },
+      {
+        "from": "ai_specific",
+        "to": "cyber",
+        "p_low": 0.3,
+        "p_high": 0.6
+      },
+      {
+        "from": "ai_specific",
+        "to": "operational",
+        "p_low": 0.25,
+        "p_high": 0.5
+      },
+      {
+        "from": "cyber",
+        "to": "financial",
+        "p_low": 0.15,
+        "p_high": 0.4
+      },
+      {
+        "from": "financial",
+        "to": "operational",
+        "p_low": 0.3,
+        "p_high": 0.6
+      },
+      {
+        "from": "strategic",
+        "to": "financial",
+        "p_low": 0.2,
+        "p_high": 0.45
+      }
+    ]
+  },
+  "monte_carlo": {
+    "n_trials": 500,
+    "max_depth": 3,
+    "percentile_base": [
+      5.0,
+      95.0
+    ],
+    "percentile_margin": [
+      2.0,
+      2.0
+    ],
+    "percentile_clamp": [
+      0.5,
+      99.5
+    ],
+    "min_width": {
+      "base": 0.06,
+      "scale": 0.1,
+      "exponent": 1.2
+    },
+    "missing_domain_score": [
+      0.5,
+      0.2,
+      0.8
+    ]
+  },
+  "connectivity_weights": {
+    "base": 1.0,
+    "per_out_edge": 0.5,
+    "per_in_edge": 0.25,
+    "per_active_cascade": 0.3
+  },
+  "thresholds": {
+    "domain_elevated": 0.45,
+    "domain_critical": 0.7,
+    "active_probability_low": 0.08,
+    "active_fire_rate": 0.05,
+    "materialized_severity": 0.6,
+    "composite_min_band_width": 0.08,
+    "composite_margin_per_domain": 0.04
+  }
+}

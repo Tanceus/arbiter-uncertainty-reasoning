@@ -1,0 +1,9 @@
+{
+  "experiment": "E9 specificity / false-positive rate",
+  "command": "uv run python experiments/diagnostics.py",
+  "status": "PENDING",
+  "reason": "Specificity needs encoded negatives (outcomes judged not to materialize). Every encoded outcome is at or above the materialization threshold, and no negative-control events are encoded.",
+  "n_predictions": 23,
+  "n_encoded_negatives": 0,
+  "materialized_threshold": 0.6
+}

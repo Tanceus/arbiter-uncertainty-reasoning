@@ -1,0 +1,289 @@
+{
+  "experiment": "E8 support diagnostic for every interval that misses its observation",
+  "command": "uv run python experiments/diagnostics.py",
+  "config": {
+    "seed": 42,
+    "n_trials": 500,
+    "max_depth": 3,
+    "nominal_coverage": 0.9,
+    "ci_level": 0.95,
+    "bootstrap_reps": 10000,
+    "headline_graph": "pre_revision",
+    "post_hoc_graph": "revised_post_hoc"
+  },
+  "graph": "pre_revision",
+  "n_predictions": 23,
+  "n_failures": 13,
+  "n_outside_support": 13,
+  "fraction_outside_support": 1.0,
+  "n_failures_above_interval": 13,
+  "by_kind": {
+    "domain": {
+      "failures": 6,
+      "outside_support": 6
+    },
+    "cascade": {
+      "failures": 6,
+      "outside_support": 6
+    },
+    "composite": {
+      "failures": 1,
+      "outside_support": 1
+    }
+  },
+  "failures": [
+    {
+      "event": "2008_financial_crisis",
+      "kind": "domain",
+      "path": [
+        "financial"
+      ],
+      "observed": 0.95,
+      "interval": [
+        0.2,
+        0.8
+      ],
+      "support": [
+        0.2,
+        0.8
+      ],
+      "matched": true,
+      "outside_support": true,
+      "side": "above"
+    },
+    {
+      "event": "2008_financial_crisis",
+      "kind": "cascade",
+      "path": [
+        "financial",
+        "operational"
+      ],
+      "observed": 0.75,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "support": [
+        0.0,
+        0.0
+      ],
+      "matched": false,
+      "outside_support": true,
+      "side": "above"
+    },
+    {
+      "event": "2008_financial_crisis",
+      "kind": "cascade",
+      "path": [
+        "financial",
+        "regulatory"
+      ],
+      "observed": 0.7,
+      "interval": [
+        0.02179806327498858,
+        0.2003449445353681
+      ],
+      "support": [
+        0.008000000000000002,
+        0.28800000000000003
+      ],
+      "matched": true,
+      "outside_support": true,
+      "side": "above"
+    },
+    {
+      "event": "covid_supply_chain_2020",
+      "kind": "domain",
+      "path": [
+        "operational"
+      ],
+      "observed": 0.92,
+      "interval": [
+        0.2,
+        0.8
+      ],
+      "support": [
+        0.2,
+        0.8
+      ],
+      "matched": true,
+      "outside_support": true,
+      "side": "above"
+    },
+    {
+      "event": "covid_supply_chain_2020",
+      "kind": "cascade",
+      "path": [
+        "operational",
+        "financial"
+      ],
+      "observed": 0.8,
+      "interval": [
+        0.029618045800590638,
+        0.22563421409802992
+      ],
+      "support": [
+        0.010000000000000002,
+        0.3520000000000001
+      ],
+      "matched": true,
+      "outside_support": true,
+      "side": "above"
+    },
+    {
+      "event": "solarwinds_breach_2020",
+      "kind": "domain",
+      "path": [
+        "cyber"
+      ],
+      "observed": 0.93,
+      "interval": [
+        0.2,
+        0.8
+      ],
+      "support": [
+        0.2,
+        0.8
+      ],
+      "matched": true,
+      "outside_support": true,
+      "side": "above"
+    },
+    {
+      "event": "solarwinds_breach_2020",
+      "kind": "cascade",
+      "path": [
+        "cyber",
+        "operational"
+      ],
+      "observed": 0.85,
+      "interval": [
+        0.03581457186769095,
+        0.27529583308251754
+      ],
+      "support": [
+        0.013999999999999999,
+        0.41600000000000004
+      ],
+      "matched": true,
+      "outside_support": true,
+      "side": "above"
+    },
+    {
+      "event": "ftx_collapse_2022",
+      "kind": "domain",
+      "path": [
+        "financial"
+      ],
+      "observed": 0.96,
+      "interval": [
+        0.2,
+        0.8
+      ],
+      "support": [
+        0.2,
+        0.8
+      ],
+      "matched": true,
+      "outside_support": true,
+      "side": "above"
+    },
+    {
+      "event": "ftx_collapse_2022",
+      "kind": "domain",
+      "path": [
+        "regulatory"
+      ],
+      "observed": 0.82,
+      "interval": [
+        0.2,
+        0.8
+      ],
+      "support": [
+        0.2,
+        0.8
+      ],
+      "matched": true,
+      "outside_support": true,
+      "side": "above"
+    },
+    {
+      "event": "ftx_collapse_2022",
+      "kind": "cascade",
+      "path": [
+        "financial",
+        "regulatory"
+      ],
+      "observed": 0.78,
+      "interval": [
+        0.02179806327498858,
+        0.2003449445353681
+      ],
+      "support": [
+        0.008000000000000002,
+        0.28800000000000003
+      ],
+      "matched": true,
+      "outside_support": true,
+      "side": "above"
+    },
+    {
+      "event": "ftx_collapse_2022",
+      "kind": "composite",
+      "path": [
+        "composite"
+      ],
+      "observed": 0.9,
+      "interval": [
+        0.12000000000000002,
+        0.8800000000000001
+      ],
+      "support": [
+        0.20000000000000004,
+        0.8000000000000002
+      ],
+      "matched": true,
+      "outside_support": true,
+      "side": "above"
+    },
+    {
+      "event": "svb_liquidity_2023",
+      "kind": "domain",
+      "path": [
+        "financial"
+      ],
+      "observed": 0.94,
+      "interval": [
+        0.2,
+        0.8
+      ],
+      "support": [
+        0.2,
+        0.8
+      ],
+      "matched": true,
+      "outside_support": true,
+      "side": "above"
+    },
+    {
+      "event": "svb_liquidity_2023",
+      "kind": "cascade",
+      "path": [
+        "financial",
+        "regulatory"
+      ],
+      "observed": 0.72,
+      "interval": [
+        0.02179806327498858,
+        0.2003449445353681
+      ],
+      "support": [
+        0.008000000000000002,
+        0.28800000000000003
+      ],
+      "matched": true,
+      "outside_support": true,
+      "side": "above"
+    }
+  ]
+}

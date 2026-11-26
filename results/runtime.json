@@ -1,0 +1,13 @@
+{
+  "command": "bash reproduce.sh all",
+  "python": "3.13.0",
+  "os": "Windows",
+  "seconds": {
+    "tests": 73,
+    "backtest": 139,
+    "sweep": 246,
+    "figures": 19,
+    "check_results": 386
+  },
+  "total_seconds": 863
+}
