@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+build/
+dist/
+*.egg-info/
+
+# Never committed
+.env
+.env.*
+*.db
+*.sqlite
+*.pkl
+*.pt
+*.npy
+*.parquet
+*.pem
+*.key
+
+# Scratch output of check_results.py
+.check_results/
