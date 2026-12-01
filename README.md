@@ -91,7 +91,7 @@ uv run python experiments/check_results.py   # regenerate results in a temp dir,
 ```
 
 <!-- generated:runtime:start -->
-Expected runtime: about 9 minutes for `bash reproduce.sh all` (measured: tests 34 s, backtest 67 s, sweep 164 s, figures 12 s, check_results 244 s; Python 3.13.0 on Windows). Requires Python 3.13 and [uv](https://docs.astral.sh/uv/).
+Expected runtime: about 7 minutes for `bash reproduce.sh all` (measured: tests 33 s, backtest 53 s, sweep 142 s, figures 8 s, check_results 204 s; Python 3.13.0 on Windows). Requires Python 3.13 and [uv](https://docs.astral.sh/uv/).
 <!-- generated:runtime:end -->
 
 Every random draw comes from `numpy.random.default_rng` seeded from the single constant `SEED`
@@ -106,6 +106,7 @@ against golden outputs of the original implementation ([tests/golden/](tests/gol
 - **Low power.** Target severities cluster tightly (leave-one-event-out mean MSE 0.0092), so this evaluation has little power to distinguish forecasters.
 - **Hand-specified structure and parameters.** Network structure, conditional probability tables, state values, graph edges and edge probabilities were set by the author, not learned from data.
 - **Hindsight in the encodings.** Evidence states and outcome severities were assigned by the author after the events, with knowledge of the outcomes. The encodings are published in [scenarios/](scenarios/) so they can be inspected.
+- **Hindsight audit of the evidence.** Of 42 encoded evidence facts, 13 were judged knowable before the event, 29 were hindsight or uncertain (2 hindsight, 27 uncertain); the cited sources for 2008, COVID-19 and SolarWinds include none clearly dated before the event (they are post-event, same-day, or straddle the event date). Judgments are the author's, recorded per fact in `evidence_audit` in [scenarios/](scenarios/).
 - **Recall only; no negatives.** 0 encoded negatives and no negative-control events, so specificity and false-positive rate are PENDING and flag recall alone cannot separate the model from a rule that flags everything.
 - **Well-known events, not pre-registered.** The 5 events are famous crises, chosen after the fact; the evaluation protocol was written before this release's experiments were run, but the model, encodings and thresholds are older.
 - **Author-chosen thresholds.** Thresholds other than 0.45, 0.04 and 0.08 (the elevated-domain threshold, the compounding margin and the minimum composite width) have no documented pre-evaluation record; the active-cascade threshold on the lower probability bound, also 0.08, is among the undocumented ones. Sensitivity curves: F5 in [results/figures](results/figures/).

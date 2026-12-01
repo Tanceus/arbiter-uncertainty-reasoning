@@ -57,5 +57,27 @@
       "checked_on": "2026-11-26"
     }
   ],
-  "encoding_note": "Evidence states and outcome severities were assigned by hand by the author from public reporting, after the event, with knowledge of the outcome. Severities are on a 0-1 scale and are not measured quantities."
+  "encoding_note": "Evidence states and outcome severities were assigned by hand by the author from public reporting, after the event, with knowledge of the outcome. Severities are on a 0-1 scale and are not measured quantities.",
+  "evidence_audit": {
+    "question": "Was this evidence state knowable from public information before the event?",
+    "judged_by": "author",
+    "judged_on": "2026-12-01",
+    "judgments": {
+      "operational": {
+        "supply_chain_fragility": "yes",
+        "process_reliability": "uncertain",
+        "staffing_adequacy": "uncertain"
+      },
+      "financial": {
+        "liquidity_risk": "uncertain",
+        "credit_exposure": "uncertain",
+        "market_volatility": "yes"
+      },
+      "strategic": {
+        "market_position": "uncertain",
+        "competitive_pressure": "uncertain",
+        "innovation_pipeline": "uncertain"
+      }
+    }
+  }
 }

@@ -1,0 +1,127 @@
+{
+  "experiment": "Hindsight audit of the encoded evidence (author judgments)",
+  "command": "uv run python experiments/diagnostics.py",
+  "question": "Was this evidence state knowable from public information before the event?",
+  "n_facts": 42,
+  "n_knowable": 13,
+  "n_hindsight": 2,
+  "n_uncertain": 27,
+  "n_hindsight_or_uncertain": 29,
+  "events_without_source_dated_before_event": [
+    "2008 financial crisis",
+    "COVID-19 supply-chain disruption",
+    "SolarWinds supply-chain compromise"
+  ],
+  "per_event": [
+    {
+      "event": "2008_financial_crisis",
+      "name": "2008 financial crisis",
+      "event_date": "2008-09-15",
+      "n_facts": 9,
+      "n_yes": 4,
+      "n_no": 0,
+      "n_uncertain": 5,
+      "sources": [
+        {
+          "title": "The Financial Crisis Inquiry Report: Final Report of the National Commission on the Causes of the Financial and Economic Crisis in the United States",
+          "date": "2011-01",
+          "relation": "after"
+        },
+        {
+          "title": "The Great Recession and Its Aftermath",
+          "date": "written as of 2013-11-22",
+          "relation": "after"
+        }
+      ],
+      "has_source_dated_before_event": false
+    },
+    {
+      "event": "covid_supply_chain_2020",
+      "name": "COVID-19 supply-chain disruption",
+      "event_date": "2020-03-11",
+      "n_facts": 9,
+      "n_yes": 2,
+      "n_no": 0,
+      "n_uncertain": 7,
+      "sources": [
+        {
+          "title": "Listings of WHO's response to COVID-19",
+          "date": "2020-06-29 (last updated 2021-01-29)",
+          "relation": "after"
+        },
+        {
+          "title": "IHS Markit PMI releases, February-March 2020 (supply-chain disruption signals)",
+          "date": "2020-02/2020-03",
+          "relation": "before / same month, day not given"
+        }
+      ],
+      "has_source_dated_before_event": false
+    },
+    {
+      "event": "solarwinds_breach_2020",
+      "name": "SolarWinds supply-chain compromise",
+      "event_date": "2020-12-13",
+      "n_facts": 9,
+      "n_yes": 1,
+      "n_no": 1,
+      "n_uncertain": 7,
+      "sources": [
+        {
+          "title": "Highly Evasive Attacker Leverages SolarWinds Supply Chain to Compromise Multiple Global Victims With SUNBURST Backdoor",
+          "date": "2020-12-13",
+          "relation": "same day"
+        },
+        {
+          "title": "Advanced Persistent Threat Compromise of Government Agencies, Critical Infrastructure, and Private Sector Organizations (AA20-352A)",
+          "date": "last revised 2021-04-15 (original release date not confirmed on the page)",
+          "relation": "after"
+        }
+      ],
+      "has_source_dated_before_event": false
+    },
+    {
+      "event": "ftx_collapse_2022",
+      "name": "FTX collapse",
+      "event_date": "2022-11-11",
+      "n_facts": 9,
+      "n_yes": 4,
+      "n_no": 0,
+      "n_uncertain": 5,
+      "sources": [
+        {
+          "title": "FTX Trading Ltd. Chapter 11 petitions",
+          "date": "2022-11",
+          "relation": "same month, day not given"
+        },
+        {
+          "title": "Divisions in Sam Bankman-Fried's Crypto Empire Blur on His Trading Titan Alameda's Balance Sheet",
+          "date": "2022-11-02",
+          "relation": "before"
+        }
+      ],
+      "has_source_dated_before_event": true
+    },
+    {
+      "event": "svb_liquidity_2023",
+      "name": "Silicon Valley Bank failure",
+      "event_date": "2023-03-10",
+      "n_facts": 6,
+      "n_yes": 2,
+      "n_no": 1,
+      "n_uncertain": 3,
+      "sources": [
+        {
+          "title": "FDIC Creates a Deposit Insurance National Bank of Santa Clara to Protect Insured Depositors of Silicon Valley Bank, Santa Clara, California",
+          "date": "2023-03-10",
+          "relation": "same day"
+        },
+        {
+          "title": "SVB Financial Group, Form 10-K for the period ended 2022-12-31 (accession 0000719739-23-000021)",
+          "date": "2023-02-24",
+          "relation": "before"
+        }
+      ],
+      "has_source_dated_before_event": true
+    }
+  ]
+}

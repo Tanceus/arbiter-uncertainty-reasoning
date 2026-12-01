@@ -1,9 +1,13 @@
-"""E8 support diagnostic and E9 specificity status.
+"""E8 support diagnostic, E9 specificity status and the hindsight audit of the evidence.
 
-Writes results/support_diagnostic.json and results/specificity.json.
+Writes results/support_diagnostic.json, results/specificity.json and results/hindsight_audit.json.
 """
 
 from __future__ import annotations
+
+import json
+import re
+from typing import Any
 
 import common
 import config as C
@@ -12,6 +16,82 @@ from uncertainty_reasoning.bayes import build_networks
 from uncertainty_reasoning.thresholds import DEFAULT_THRESHOLDS
 
 COMMAND = "uv run python experiments/diagnostics.py"
+
+
+JUDGMENTS = ("yes", "no", "uncertain")
+DATE = re.compile(r"(\d{4})-(\d{2})(?:-(\d{2}))?")
+
+
+def date_relation(text: str | None, event: str) -> str:
+    """Relation of every date in a source's date text to the event date.
+
+    "before" only if every date in the text is before the event; "after" only if every date is
+    after it; otherwise a description of the mix (same day, same month without a day, ...).
+    """
+    ey, em, ed = (int(x) for x in event.split("-"))
+    rels: list[str] = []
+    for y, m, d in DATE.findall(text or ""):
+        if d:
+            t = (int(y), int(m), int(d))
+            rels.append(
+                "before" if t < (ey, em, ed) else "same day" if t == (ey, em, ed) else "after"
+            )
+        elif (int(y), int(m)) != (ey, em):
+            rels.append("before" if (int(y), int(m)) < (ey, em) else "after")
+        else:
+            rels.append("same month, day not given")
+    if not rels:
+        return "no date"
+    unique = list(dict.fromkeys(rels))
+    return unique[0] if len(unique) == 1 else " / ".join(unique)
+
+
+def hindsight_audit() -> dict[str, Any]:
+    scenarios = sorted(
+        (json.loads(p.read_text(encoding="utf-8")) for p in C.SCENARIO_DIR.glob("*.json")),
+        key=lambda sc: str(sc["event_date"]),
+    )
+    rows = []
+    for sc in scenarios:
+        judgments = sc["evidence_audit"]["judgments"]
+        facts = {(d, f) for d, fs in sc["evidence"].items() for f in fs}
+        judged = {(d, f): v for d, fs in judgments.items() for f, v in fs.items()}
+        if set(judged) != facts or any(v not in JUDGMENTS for v in judged.values()):
+            raise SystemExit(f"{sc['id']}: evidence_audit must judge every evidence fact once")
+        sources = [
+            {
+                "title": s["title"],
+                "date": s["date"],
+                "relation": date_relation(s["date"], sc["event_date"]),
+            }
+            for s in sc["sources"]
+        ]
+        rows.append(
+            {
+                "event": sc["id"],
+                "name": sc["name"],
+                "event_date": sc["event_date"],
+                "n_facts": len(facts),
+                **{f"n_{v}": sum(1 for x in judged.values() if x == v) for v in JUDGMENTS},
+                "sources": sources,
+                "has_source_dated_before_event": any(s["relation"] == "before" for s in sources),
+            }
+        )
+    totals = {f"n_{v}": sum(r[f"n_{v}"] for r in rows) for v in JUDGMENTS}
+    return {
+        "experiment": "Hindsight audit of the encoded evidence (author judgments)",
+        "command": COMMAND,
+        "question": scenarios[0]["evidence_audit"]["question"],
+        "n_facts": sum(r["n_facts"] for r in rows),
+        "n_knowable": totals["n_yes"],
+        "n_hindsight": totals["n_no"],
+        "n_uncertain": totals["n_uncertain"],
+        "n_hindsight_or_uncertain": totals["n_no"] + totals["n_uncertain"],
+        "events_without_source_dated_before_event": [
+            r["name"] for r in rows if not r["has_source_dated_before_event"]
+        ],
+        "per_event": rows,
+    }
 
 
 def outside_support(p: Prediction) -> bool:
@@ -81,6 +161,7 @@ def main() -> None:
             "materialized_threshold": DEFAULT_THRESHOLDS.materialized_severity,
         },
     )
+    common.write_json(out, "hindsight_audit.json", hindsight_audit())
 
 
 if __name__ == "__main__":

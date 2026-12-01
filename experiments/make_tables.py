@@ -179,8 +179,13 @@ def limitations_block() -> str:
     e9 = load("specificity.json")
     base = {r["name"].split(" (")[0]: r for r in load("baselines.json")["rows"]}["base rate"]
     th = load("model.json")["thresholds"]
+    ha = load("hindsight_audit.json")
     n, n_events = h["n_predictions"], h["n_events"]
     kinds = d["by_kind"]
+    no_pre = [name.split()[0] for name in ha["events_without_source_dated_before_event"]]
+    no_pre_text = (
+        ", ".join(no_pre[:-1]) + " and " + no_pre[-1] if len(no_pre) > 1 else "".join(no_pre)
+    )
     if t["curves"]["active_probability_low"]["author_chosen_value"] != th["active_probability_low"]:
         raise SystemExit("sensitivity.json and model.json disagree on a threshold")
     return "\n".join(
@@ -204,6 +209,13 @@ def limitations_block() -> str:
             "- **Hindsight in the encodings.** Evidence states and outcome severities were "
             "assigned by the author after the events, with knowledge of the outcomes. The "
             "encodings are published in [scenarios/](scenarios/) so they can be inspected.",
+            f"- **Hindsight audit of the evidence.** Of {ha['n_facts']} encoded evidence facts, "
+            f"{ha['n_knowable']} were judged knowable before the event, "
+            f"{ha['n_hindsight_or_uncertain']} were hindsight or uncertain "
+            f"({ha['n_hindsight']} hindsight, {ha['n_uncertain']} uncertain); the cited sources "
+            f"for {no_pre_text} include none clearly dated before the event (they are "
+            "post-event, same-day, or straddle the event date). Judgments are the author's, "
+            "recorded per fact in `evidence_audit` in [scenarios/](scenarios/).",
             f"- **Recall only; no negatives.** {e9['n_encoded_negatives']} encoded negatives "
             "and no negative-control events, so specificity and false-positive rate are "
             f"{e9['status']} and flag recall alone cannot separate the model from a rule "
