@@ -43,10 +43,8 @@ def frac(d: dict[str, Any]) -> str:
     return f"{d['k']}/{d['n']} = {r3(d['k'] / d['n'])}"
 
 
-def misses_phrase(d: dict[str, Any]) -> str:
-    if d["n_outside_support"] == d["n_failures"]:
-        return f"all {d['n_failures']} misses"
-    return f"{d['n_outside_support']} of the {d['n_failures']} misses"
+def misses_phrase(count: int, total: int) -> str:
+    return f"all {total} misses" if count == total else f"{count} of the {total} misses"
 
 
 def span(stat: dict[str, Any], n: int) -> str:
@@ -67,14 +65,39 @@ def results_block() -> str:
     const, base = b["constant 0.5"], b["base rate"]
     fixed = load("baselines.json")["config"]["fixed_interval"]
     nominal = cov["nominal"]
+    # The opening claim is checked against the JSON, not assumed.
+    if not (
+        const["interval_coverage"]["k"] >= cov["k"]
+        and const["mean_squared_error"]["value"] <= mse["value"]
+        and const["flag_recall"]["k"] >= rec["k"]
+    ):
+        raise SystemExit("README claim 'matched or beaten by a trivial baseline' no longer holds")
+    states = sorted(load("model.json")["state_values"].values())
+    failures = d["failures"]
+    above = sum(1 for f in failures if f["observed"] > f["support"][1])
+    cap = {
+        kind: max(f["support"][1] for f in failures if f["kind"] == kind)
+        for kind in ("cascade", "composite")
+        if any(f["kind"] == kind for f in failures)
+    }
+    support_set = "{" + ", ".join(str(v) for v in states) + "}"
     lines = [
-        f"**The intervals undercover.** They contain the observed severity for "
-        f"{cov['k']} of {n} predictions ({r3(cov['rate'])}) against a nominal {nominal:.2f}, "
-        f"and {misses_phrase(d)} lie outside the "
-        f"range of values the model can produce at all (its predictive support), so the "
-        f"shortfall is structural rather than a matter of interval width. The {n} predictions "
-        f"come from {n_events} events. Graph: pre-revision; seed {cfg['seed']}; "
-        f"{cfg['n_trials']} Monte Carlo trials per chain.",
+        f"On every headline metric the engine is matched or beaten by a trivial baseline: "
+        f"coverage {cov['k']}/{n} vs {const['interval_coverage']['k']}/{n} for a fixed "
+        f"[{fixed[0]}, {fixed[1]}] interval; MSE {r4(mse['value'])} vs "
+        f"{r4(const['mean_squared_error']['value'])} for a constant "
+        f"{const['point_prediction']}. "
+        f"Diagnosis: the predictive support of a domain prediction is the state values "
+        f"{support_set} (cascade and composite predictions are capped too, at "
+        f"{r3(cap['cascade'])} and {r3(cap['composite'])} among the misses), and "
+        f"{misses_phrase(above, d['n_failures'])} lie above that support, so the "
+        "undercoverage is structural: a support ceiling "
+        f"({states[-1]} for domains), not intervals that are merely too narrow.",
+        "",
+        f"The intervals contain the observed severity for {cov['k']} of {n} predictions "
+        f"({r3(cov['rate'])}) against a nominal {nominal:.2f}. The {n} predictions come from "
+        f"{n_events} events. Graph: pre-revision; seed {cfg['seed']}; {cfg['n_trials']} Monte "
+        "Carlo trials per chain.",
         "",
         f"| metric | value | {level}% CI | baseline | n |",
         "|---|---|---|---|---|",
@@ -154,12 +177,12 @@ def limitations_block() -> str:
     d = load("support_diagnostic.json")
     t = load("sensitivity.json")
     e9 = load("specificity.json")
+    base = {r["name"].split(" (")[0]: r for r in load("baselines.json")["rows"]}["base rate"]
+    th = load("model.json")["thresholds"]
     n, n_events = h["n_predictions"], h["n_events"]
-    elevated = t["curves"]["domain_elevated"]
-    by_value = {p["value"]: p for p in elevated["points"]}
-    chosen = elevated["author_chosen_value"]
-    below = max(v for v in by_value if v < chosen)
     kinds = d["by_kind"]
+    if t["curves"]["active_probability_low"]["author_chosen_value"] != th["active_probability_low"]:
+        raise SystemExit("sensitivity.json and model.json disagree on a threshold")
     return "\n".join(
         [
             f"- **Undercoverage is structural.** {d['n_outside_support']} of {d['n_failures']} "
@@ -172,6 +195,9 @@ def limitations_block() -> str:
             f"- **Small, clustered sample.** {n} predictions from {n_events} events; "
             "predictions within an event share evidence, random draws and the author's "
             "encoding. All confidence intervals are wide, and the binomial ones are too narrow.",
+            "- **Low power.** Target severities cluster tightly (leave-one-event-out mean MSE "
+            f"{r4(base['mean_squared_error']['value'])}), so this evaluation has little power to "
+            "distinguish forecasters.",
             "- **Hand-specified structure and parameters.** Network structure, conditional "
             "probability tables, state values, graph edges and edge probabilities were set by "
             "the author, not learned from data.",
@@ -186,11 +212,12 @@ def limitations_block() -> str:
             "crises, chosen after the fact; the evaluation protocol was written before this "
             "release's experiments were run, but the model, encodings and thresholds are "
             "older.",
-            f"- **Author-chosen thresholds.** The elevated-domain threshold ({chosen}) sits "
-            "just above one scored domain mean; at "
-            f"{below} flag recall would be {by_value[below]['flag_recall_k']}/{n} instead of "
-            f"{by_value[chosen]['flag_recall_k']}/{n} (F5 in "
-            "[results/figures](results/figures/)). No threshold was tuned or selected here.",
+            f"- **Author-chosen thresholds.** Thresholds other than {th['domain_elevated']}, "
+            f"{th['composite_margin_per_domain']} and {th['composite_min_band_width']} (the "
+            "elevated-domain threshold, the compounding margin and the minimum composite width) "
+            "have no documented pre-evaluation record; the active-cascade threshold on the lower "
+            f"probability bound, also {th['active_probability_low']}, is among the undocumented "
+            "ones. Sensitivity curves: F5 in [results/figures](results/figures/).",
             "- **Post-hoc graph change.** One causal edge (financial to operational) was added "
             "after a miss in the backtest was seen. It is reported separately and excluded from "
             "headline numbers.",

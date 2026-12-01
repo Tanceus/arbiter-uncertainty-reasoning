@@ -42,7 +42,9 @@ flowchart LR
 ## Results
 
 <!-- generated:results:start -->
-**The intervals undercover.** They contain the observed severity for 10 of 23 predictions (0.435) against a nominal 0.90, and all 13 misses lie outside the range of values the model can produce at all (its predictive support), so the shortfall is structural rather than a matter of interval width. The 23 predictions come from 5 events. Graph: pre-revision; seed 42; 500 Monte Carlo trials per chain.
+On every headline metric the engine is matched or beaten by a trivial baseline: coverage 10/23 vs 11/23 for a fixed [0.2, 0.8] interval; MSE 0.1945 vs 0.1095 for a constant 0.5. Diagnosis: the predictive support of a domain prediction is the state values {0.2, 0.5, 0.8} (cascade and composite predictions are capped too, at 0.416 and 0.800 among the misses), and all 13 misses lie above that support, so the undercoverage is structural: a support ceiling (0.8 for domains), not intervals that are merely too narrow.
+
+The intervals contain the observed severity for 10 of 23 predictions (0.435) against a nominal 0.90. The 23 predictions come from 5 events. Graph: pre-revision; seed 42; 500 Monte Carlo trials per chain.
 
 | metric | value | 95% CI | baseline | n |
 |---|---|---|---|---|
@@ -89,7 +91,7 @@ uv run python experiments/check_results.py   # regenerate results in a temp dir,
 ```
 
 <!-- generated:runtime:start -->
-Expected runtime: about 14 minutes for `bash reproduce.sh all` (measured: tests 73 s, backtest 139 s, sweep 246 s, figures 19 s, check_results 386 s; Python 3.13.0 on Windows). Requires Python 3.13 and [uv](https://docs.astral.sh/uv/).
+Expected runtime: about 9 minutes for `bash reproduce.sh all` (measured: tests 34 s, backtest 67 s, sweep 164 s, figures 12 s, check_results 244 s; Python 3.13.0 on Windows). Requires Python 3.13 and [uv](https://docs.astral.sh/uv/).
 <!-- generated:runtime:end -->
 
 Every random draw comes from `numpy.random.default_rng` seeded from the single constant `SEED`
@@ -101,11 +103,12 @@ against golden outputs of the original implementation ([tests/golden/](tests/gol
 <!-- generated:limitations:start -->
 - **Undercoverage is structural.** 13 of 13 interval misses lie outside the predictive support. Domain intervals are built on three state values, so no domain interval can reach an observed severity above the highest state value (6 misses). Cascade intervals describe a simulated chain probability but are scored against a severity (6 misses). Widening the nominal level would not fix either.
 - **Small, clustered sample.** 23 predictions from 5 events; predictions within an event share evidence, random draws and the author's encoding. All confidence intervals are wide, and the binomial ones are too narrow.
+- **Low power.** Target severities cluster tightly (leave-one-event-out mean MSE 0.0092), so this evaluation has little power to distinguish forecasters.
 - **Hand-specified structure and parameters.** Network structure, conditional probability tables, state values, graph edges and edge probabilities were set by the author, not learned from data.
 - **Hindsight in the encodings.** Evidence states and outcome severities were assigned by the author after the events, with knowledge of the outcomes. The encodings are published in [scenarios/](scenarios/) so they can be inspected.
 - **Recall only; no negatives.** 0 encoded negatives and no negative-control events, so specificity and false-positive rate are PENDING and flag recall alone cannot separate the model from a rule that flags everything.
 - **Well-known events, not pre-registered.** The 5 events are famous crises, chosen after the fact; the evaluation protocol was written before this release's experiments were run, but the model, encodings and thresholds are older.
-- **Author-chosen thresholds.** The elevated-domain threshold (0.45) sits just above one scored domain mean; at 0.44 flag recall would be 22/23 instead of 21/23 (F5 in [results/figures](results/figures/)). No threshold was tuned or selected here.
+- **Author-chosen thresholds.** Thresholds other than 0.45, 0.04 and 0.08 (the elevated-domain threshold, the compounding margin and the minimum composite width) have no documented pre-evaluation record; the active-cascade threshold on the lower probability bound, also 0.08, is among the undocumented ones. Sensitivity curves: F5 in [results/figures](results/figures/).
 - **Post-hoc graph change.** One causal edge (financial to operational) was added after a miss in the backtest was seen. It is reported separately and excluded from headline numbers.
 <!-- generated:limitations:end -->
 
