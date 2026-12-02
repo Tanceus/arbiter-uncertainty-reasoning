@@ -37,7 +37,8 @@ Event: WHO characterizes COVID-19 as a pandemic (2020-03-11). Evidence encoded f
 | source | publisher | date | URL | status | what was checked |
 |---|---|---|---|---|---|
 | Listings of WHO's response to COVID-19 | World Health Organization | 2020-06-29 (last updated 2021-01-29) | <https://www.who.int/news/item/29-06-2020-covidtimeline> | VERIFIED | On 11 March 2020 WHO assessed that COVID-19 could be characterized as a pandemic. (checked 2026-11-26) |
-| IHS Markit PMI releases, February-March 2020 (supply-chain disruption signals) | IHS Markit | 2020-02/2020-03 | none | UNVERIFIED — HUMAN-ACTION | Not checked: the publisher's release archive refused automated access (HTTP 403). (checked 2026-11-26) |
+| US Flash PMI signals first fall in business activity since 2013 | IHS Markit | 2020-02-21 | <https://web.archive.org/web/20210122034003/https://ihsmarkit.com/research-analysis/us-flash-pmi-signals-first-fall-in-business-activity-since-2013-Feb20.html> | VERIFIED | Release dated 21 February 2020 linking the US downturn to the coronavirus outbreak via falling exports and supply chain disruptions (read from a Wayback Machine snapshot; the original URL no longer serves the article). (checked 2026-12-01) |
+| Caixin China manufacturing PMI falls to survey low on coronavirus countermeasures | IHS Markit (compiled for Caixin) | 2020-03-02 | <https://web.archive.org/web/20210119062655/https://ihsmarkit.com/research-analysis/caixin-china-manufacturing-pmi-falls-to-survey-low-on-coronavirus-countermeasures.html> | VERIFIED | Release dated 2 March 2020: coronavirus-related shortages of raw materials disrupted supply chains and supplier delivery times lengthened at a survey-record rate (read from a Wayback Machine snapshot). (checked 2026-12-01) |
 
 ### SolarWinds supply-chain compromise (`solarwinds_breach_2020.json`)
 
@@ -54,7 +55,7 @@ Event: FTX bankruptcy filing (2022-11-11). Evidence encoded for: financial, regu
 
 | source | publisher | date | URL | status | what was checked |
 |---|---|---|---|---|---|
-| FTX Trading Ltd. Chapter 11 petitions | FTX Trading Ltd. (court filing; claims agent site) | 2022-11 | none | UNVERIFIED — HUMAN-ACTION | Not checked: the claims-agent site refused automated access (HTTP 403). The event date 2022-11-11 is unverified. (checked 2026-11-26) |
+| FTX Trading Ltd., Case No. 22-11068 (U.S. Bankruptcy Court, District of Delaware): case information | Kroll Restructuring Administration (claims and noticing agent) | case website, undated; petition date shown 2022-11-11 | <https://restructuring.ra.kroll.com/FTX/> | VERIFIED | Lists FTX Trading Ltd., Case No. 22-11068, with petition date November 11, 2022 (voluntary Chapter 11 petitions). (checked 2026-12-01) |
 | Divisions in Sam Bankman-Fried's Crypto Empire Blur on His Trading Titan Alameda's Balance Sheet | CoinDesk | 2022-11-02 | <https://www.coindesk.com/business/2022/11/02/divisions-in-sam-bankman-frieds-crypto-empire-blur-on-his-trading-titan-alamedas-balance-sheet/> | VERIFIED | CoinDesk reported that much of Alameda Research's balance sheet consisted of FTT, the coin issued by FTX. (checked 2026-11-26) |
 
 ### Silicon Valley Bank failure (`svb_liquidity_2023.json`)
@@ -64,5 +65,5 @@ Event: Silicon Valley Bank placed into FDIC receivership (2023-03-10). Evidence 
 | source | publisher | date | URL | status | what was checked |
 |---|---|---|---|---|---|
 | FDIC Creates a Deposit Insurance National Bank of Santa Clara to Protect Insured Depositors of Silicon Valley Bank, Santa Clara, California | Federal Deposit Insurance Corporation | 2023-03-10 | <https://www.fdic.gov/news/press-releases/2023/pr23016.html> | VERIFIED | Silicon Valley Bank was closed on 10 March 2023 by the California DFPI, which appointed the FDIC as receiver. (checked 2026-11-26) |
-| SVB Financial Group, Form 10-K for the period ended 2022-12-31 (accession 0000719739-23-000021) | SVB Financial Group (SEC EDGAR filing) | 2023-02-24 | <https://www.sec.gov/Archives/edgar/data/719739/000071973923000021/0000719739-23-000021-index.htm> | UNVERIFIED — HUMAN-ACTION | Filing and filing date confirmed on the EDGAR index; the interest-rate-risk disclosures themselves were not checked. (checked 2026-11-26) |
+| SVB Financial Group, Form 10-K for the fiscal year ended December 31, 2022 (accession 0000719739-23-000021) | SVB Financial Group (SEC EDGAR filing) | 2023-02-24 | <https://www.sec.gov/Archives/edgar/data/719739/000071973923000021/sivb-20221231.htm> | VERIFIED | Annual report for fiscal 2022, filed 2023-02-24, discusses interest rate risk and states that unrealized losses on its held-to-maturity (HTM) fixed income portfolio may make an acquisition of the company more costly or less likely. (checked 2026-12-01) |
 <!-- generated:sources:end -->

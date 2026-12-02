@@ -9,7 +9,6 @@
   "n_hindsight_or_uncertain": 29,
   "events_without_source_dated_before_event": [
     "2008 financial crisis",
-    "COVID-19 supply-chain disruption",
     "SolarWinds supply-chain compromise"
   ],
   "per_event": [
@@ -50,12 +49,17 @@
           "relation": "after"
         },
         {
-          "title": "IHS Markit PMI releases, February-March 2020 (supply-chain disruption signals)",
-          "date": "2020-02/2020-03",
-          "relation": "before / same month, day not given"
+          "title": "US Flash PMI signals first fall in business activity since 2013",
+          "date": "2020-02-21",
+          "relation": "before"
+        },
+        {
+          "title": "Caixin China manufacturing PMI falls to survey low on coronavirus countermeasures",
+          "date": "2020-03-02",
+          "relation": "before"
         }
       ],
-      "has_source_dated_before_event": false
+      "has_source_dated_before_event": true
     },
     {
       "event": "solarwinds_breach_2020",
@@ -89,9 +93,9 @@
       "n_uncertain": 5,
       "sources": [
         {
-          "title": "FTX Trading Ltd. Chapter 11 petitions",
-          "date": "2022-11",
-          "relation": "same month, day not given"
+          "title": "FTX Trading Ltd., Case No. 22-11068 (U.S. Bankruptcy Court, District of Delaware): case information",
+          "date": "case website, undated; petition date shown 2022-11-11",
+          "relation": "same day"
         },
         {
           "title": "Divisions in Sam Bankman-Fried's Crypto Empire Blur on His Trading Titan Alameda's Balance Sheet",
@@ -116,7 +120,7 @@
           "relation": "same day"
         },
         {
-          "title": "SVB Financial Group, Form 10-K for the period ended 2022-12-31 (accession 0000719739-23-000021)",
+          "title": "SVB Financial Group, Form 10-K for the fiscal year ended December 31, 2022 (accession 0000719739-23-000021)",
           "date": "2023-02-24",
           "relation": "before"
         }

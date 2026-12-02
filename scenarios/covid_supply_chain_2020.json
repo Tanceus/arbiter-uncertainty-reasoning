@@ -48,13 +48,24 @@
       "checked_on": "2026-11-26"
     },
     {
-      "title": "IHS Markit PMI releases, February-March 2020 (supply-chain disruption signals)",
+      "title": "US Flash PMI signals first fall in business activity since 2013",
       "publisher": "IHS Markit",
-      "date": "2020-02/2020-03",
-      "url": null,
-      "status": "UNVERIFIED \u2014 HUMAN-ACTION",
-      "checked_fact": "Not checked: the publisher's release archive refused automated access (HTTP 403).",
-      "checked_on": "2026-11-26"
+      "date": "2020-02-21",
+      "url": "https://web.archive.org/web/20210122034003/https://ihsmarkit.com/research-analysis/us-flash-pmi-signals-first-fall-in-business-activity-since-2013-Feb20.html",
+      "original_url": "https://ihsmarkit.com/research-analysis/us-flash-pmi-signals-first-fall-in-business-activity-since-2013-Feb20.html",
+      "status": "VERIFIED",
+      "checked_fact": "Release dated 21 February 2020 linking the US downturn to the coronavirus outbreak via falling exports and supply chain disruptions (read from a Wayback Machine snapshot; the original URL no longer serves the article).",
+      "checked_on": "2026-12-01"
+    },
+    {
+      "title": "Caixin China manufacturing PMI falls to survey low on coronavirus countermeasures",
+      "publisher": "IHS Markit (compiled for Caixin)",
+      "date": "2020-03-02",
+      "url": "https://web.archive.org/web/20210119062655/https://ihsmarkit.com/research-analysis/caixin-china-manufacturing-pmi-falls-to-survey-low-on-coronavirus-countermeasures.html",
+      "original_url": "https://ihsmarkit.com/research-analysis/caixin-china-manufacturing-pmi-falls-to-survey-low-on-coronavirus-countermeasures.html",
+      "status": "VERIFIED",
+      "checked_fact": "Release dated 2 March 2020: coronavirus-related shortages of raw materials disrupted supply chains and supplier delivery times lengthened at a survey-record rate (read from a Wayback Machine snapshot).",
+      "checked_on": "2026-12-01"
     }
   ],
   "encoding_note": "Evidence states and outcome severities were assigned by hand by the author from public reporting, after the event, with knowledge of the outcome. Severities are on a 0-1 scale and are not measured quantities.",

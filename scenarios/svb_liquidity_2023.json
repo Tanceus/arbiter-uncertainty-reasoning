@@ -42,13 +42,13 @@
       "checked_on": "2026-11-26"
     },
     {
-      "title": "SVB Financial Group, Form 10-K for the period ended 2022-12-31 (accession 0000719739-23-000021)",
+      "title": "SVB Financial Group, Form 10-K for the fiscal year ended December 31, 2022 (accession 0000719739-23-000021)",
       "publisher": "SVB Financial Group (SEC EDGAR filing)",
       "date": "2023-02-24",
-      "url": "https://www.sec.gov/Archives/edgar/data/719739/000071973923000021/0000719739-23-000021-index.htm",
-      "status": "UNVERIFIED \u2014 HUMAN-ACTION",
-      "checked_fact": "Filing and filing date confirmed on the EDGAR index; the interest-rate-risk disclosures themselves were not checked.",
-      "checked_on": "2026-11-26"
+      "url": "https://www.sec.gov/Archives/edgar/data/719739/000071973923000021/sivb-20221231.htm",
+      "status": "VERIFIED",
+      "checked_fact": "Annual report for fiscal 2022, filed 2023-02-24, discusses interest rate risk and states that unrealized losses on its held-to-maturity (HTM) fixed income portfolio may make an acquisition of the company more costly or less likely.",
+      "checked_on": "2026-12-01"
     }
   ],
   "encoding_note": "Evidence states and outcome severities were assigned by hand by the author from public reporting, after the event, with knowledge of the outcome. Severities are on a 0-1 scale and are not measured quantities.",

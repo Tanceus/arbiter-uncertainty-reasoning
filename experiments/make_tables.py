@@ -186,6 +186,20 @@ def limitations_block() -> str:
     no_pre_text = (
         ", ".join(no_pre[:-1]) + " and " + no_pre[-1] if len(no_pre) > 1 else "".join(no_pre)
     )
+    # Describe how those events' sources relate to the event date, from the computed relations.
+    kind_words = {"after": "post-event", "same day": "same-day"}
+    relations = [
+        kind_words.get(s["relation"], "of uncertain date relative to the event")
+        for r in ha["per_event"]
+        if not r["has_source_dated_before_event"]
+        for s in r["sources"]
+    ]
+    rel_words = list(dict.fromkeys(relations))
+    rel_text = (
+        ", ".join(rel_words[:-1]) + " or " + rel_words[-1]
+        if len(rel_words) > 1
+        else "".join(rel_words)
+    )
     if t["curves"]["active_probability_low"]["author_chosen_value"] != th["active_probability_low"]:
         raise SystemExit("sensitivity.json and model.json disagree on a threshold")
     return "\n".join(
@@ -214,7 +228,7 @@ def limitations_block() -> str:
             f"{ha['n_hindsight_or_uncertain']} were hindsight or uncertain "
             f"({ha['n_hindsight']} hindsight, {ha['n_uncertain']} uncertain); the cited sources "
             f"for {no_pre_text} include none clearly dated before the event (they are "
-            "post-event, same-day, or straddle the event date). Judgments are the author's, "
+            f"{rel_text} documents). Judgments are the author's, "
             "recorded per fact in `evidence_audit` in [scenarios/](scenarios/).",
             f"- **Recall only; no negatives.** {e9['n_encoded_negatives']} encoded negatives "
             "and no negative-control events, so specificity and false-positive rate are "

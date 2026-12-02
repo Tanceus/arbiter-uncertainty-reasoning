@@ -1,6 +1,6 @@
 # Uncertainty-Aware Probabilistic Reasoning with Interval-Coverage Evaluation
 
-[![ci](https://github.com/<USERNAME>/arbiter-uncertainty-reasoning/actions/workflows/ci.yml/badge.svg)](https://github.com/<USERNAME>/arbiter-uncertainty-reasoning/actions/workflows/ci.yml)
+[![ci](https://github.com/Tanceus/arbiter-uncertainty-reasoning/actions/workflows/ci.yml/badge.svg)](https://github.com/Tanceus/arbiter-uncertainty-reasoning/actions/workflows/ci.yml)
 [![license](https://img.shields.io/badge/license-Apache--2.0-lightgrey.svg)](LICENSE)
 
 Do the predictive intervals of a hand-specified Bayesian-network and Monte Carlo cascade model
@@ -91,7 +91,7 @@ uv run python experiments/check_results.py   # regenerate results in a temp dir,
 ```
 
 <!-- generated:runtime:start -->
-Expected runtime: about 7 minutes for `bash reproduce.sh all` (measured: tests 33 s, backtest 53 s, sweep 142 s, figures 8 s, check_results 204 s; Python 3.13.0 on Windows). Requires Python 3.13 and [uv](https://docs.astral.sh/uv/).
+Expected runtime: about 7 minutes for `bash reproduce.sh all` (measured: tests 35 s, backtest 68 s, sweep 131 s, figures 5 s, check_results 197 s; Python 3.13.0 on Windows). Requires Python 3.13 and [uv](https://docs.astral.sh/uv/).
 <!-- generated:runtime:end -->
 
 Every random draw comes from `numpy.random.default_rng` seeded from the single constant `SEED`
@@ -106,7 +106,7 @@ against golden outputs of the original implementation ([tests/golden/](tests/gol
 - **Low power.** Target severities cluster tightly (leave-one-event-out mean MSE 0.0092), so this evaluation has little power to distinguish forecasters.
 - **Hand-specified structure and parameters.** Network structure, conditional probability tables, state values, graph edges and edge probabilities were set by the author, not learned from data.
 - **Hindsight in the encodings.** Evidence states and outcome severities were assigned by the author after the events, with knowledge of the outcomes. The encodings are published in [scenarios/](scenarios/) so they can be inspected.
-- **Hindsight audit of the evidence.** Of 42 encoded evidence facts, 13 were judged knowable before the event, 29 were hindsight or uncertain (2 hindsight, 27 uncertain); the cited sources for 2008, COVID-19 and SolarWinds include none clearly dated before the event (they are post-event, same-day, or straddle the event date). Judgments are the author's, recorded per fact in `evidence_audit` in [scenarios/](scenarios/).
+- **Hindsight audit of the evidence.** Of 42 encoded evidence facts, 13 were judged knowable before the event, 29 were hindsight or uncertain (2 hindsight, 27 uncertain); the cited sources for 2008 and SolarWinds include none clearly dated before the event (they are post-event or same-day documents). Judgments are the author's, recorded per fact in `evidence_audit` in [scenarios/](scenarios/).
 - **Recall only; no negatives.** 0 encoded negatives and no negative-control events, so specificity and false-positive rate are PENDING and flag recall alone cannot separate the model from a rule that flags everything.
 - **Well-known events, not pre-registered.** The 5 events are famous crises, chosen after the fact; the evaluation protocol was written before this release's experiments were run, but the model, encodings and thresholds are older.
 - **Author-chosen thresholds.** Thresholds other than 0.45, 0.04 and 0.08 (the elevated-domain threshold, the compounding margin and the minimum composite width) have no documented pre-evaluation record; the active-cascade threshold on the lower probability bound, also 0.08, is among the undocumented ones. Sensitivity curves: F5 in [results/figures](results/figures/).
@@ -131,6 +131,9 @@ against golden outputs of the original implementation ([tests/golden/](tests/gol
 - Brown, L. D., Cai, T. T., and DasGupta, A. (2001). Interval estimation for a binomial
   proportion. *Statistical Science*, 16(2), 101-133. doi:10.1214/ss/1009213286.
   Comparison of binomial intervals at small n.
+- Koller, D., and Friedman, N. (2009). *Probabilistic Graphical Models: Principles and
+  Techniques*. MIT Press. ISBN 9780262013192. Reference for discrete Bayesian networks and
+  exact inference by variable elimination.
 - Pearl, J. (2009). *Causality*. Cambridge University Press. doi:10.1017/CBO9780511803161.
   Background on directed causal graphs; the cascade graph here is a hand-specified propagation
   model, not an identified causal model.
@@ -144,11 +147,15 @@ against golden outputs of the original implementation ([tests/golden/](tests/gol
 @software{nalawade_uncertainty_reasoning,
   author  = {Nalawade, Tanishq},
   title   = {Uncertainty-Aware Probabilistic Reasoning with Interval-Coverage Evaluation},
-  url     = {https://github.com/<USERNAME>/arbiter-uncertainty-reasoning},
+  url     = {https://github.com/Tanceus/arbiter-uncertainty-reasoning},
   license = {Apache-2.0}
 }
 ```
 
 See also [CITATION.cff](CITATION.cff), [DATASETS.md](DATASETS.md) and [LICENSE](LICENSE).
+
+AI assistance: the code extraction, tests, experiment scripts and documentation in this release
+were written with the help of an AI coding assistant (Claude, Anthropic) under the author's
+direction; the original model, the scenario encodings and the hindsight judgments are the author's.
 
 Code and evaluation release. No manuscript submitted.

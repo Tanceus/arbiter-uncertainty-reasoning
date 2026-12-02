@@ -38,13 +38,13 @@
   },
   "sources": [
     {
-      "title": "FTX Trading Ltd. Chapter 11 petitions",
-      "publisher": "FTX Trading Ltd. (court filing; claims agent site)",
-      "date": "2022-11",
-      "url": null,
-      "status": "UNVERIFIED \u2014 HUMAN-ACTION",
-      "checked_fact": "Not checked: the claims-agent site refused automated access (HTTP 403). The event date 2022-11-11 is unverified.",
-      "checked_on": "2026-11-26"
+      "title": "FTX Trading Ltd., Case No. 22-11068 (U.S. Bankruptcy Court, District of Delaware): case information",
+      "publisher": "Kroll Restructuring Administration (claims and noticing agent)",
+      "date": "case website, undated; petition date shown 2022-11-11",
+      "url": "https://restructuring.ra.kroll.com/FTX/",
+      "status": "VERIFIED",
+      "checked_fact": "Lists FTX Trading Ltd., Case No. 22-11068, with petition date November 11, 2022 (voluntary Chapter 11 petitions).",
+      "checked_on": "2026-12-01"
     },
     {
       "title": "Divisions in Sam Bankman-Fried's Crypto Empire Blur on His Trading Titan Alameda's Balance Sheet",

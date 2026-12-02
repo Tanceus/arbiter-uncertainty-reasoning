@@ -5,10 +5,10 @@ title: "Uncertainty-Aware Probabilistic Reasoning with Interval-Coverage Evaluat
 authors:
   - family-names: Nalawade
     given-names: Tanishq
-repository-code: "https://github.com/<USERNAME>/arbiter-uncertainty-reasoning"
+repository-code: "https://github.com/Tanceus/arbiter-uncertainty-reasoning"
 license: Apache-2.0
 abstract: >-
   Code and evaluation release: per-domain Bayesian networks, Monte Carlo cascade simulation
   over a hand-specified causal graph, and a backtest that measures the coverage of the model's
   predictive intervals against historical outcomes.
-# TODO: date-released (YYYY-MM-DD), to be set by the author at release.
+date-released: 2026-12-02

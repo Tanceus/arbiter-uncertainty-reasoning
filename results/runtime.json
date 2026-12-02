@@ -3,11 +3,11 @@
   "python": "3.13.0",
   "os": "Windows",
   "seconds": {
-    "tests": 33,
-    "backtest": 53,
-    "sweep": 142,
-    "figures": 8,
-    "check_results": 204
+    "tests": 35,
+    "backtest": 68,
+    "sweep": 131,
+    "figures": 5,
+    "check_results": 197
   },
-  "total_seconds": 440
+  "total_seconds": 436
 }
